@@ -6,7 +6,7 @@
 
 ## Общие требования
 
-- Страница размещается на GitHub Pages и работает только на стороне браузера, без сервера.
+- Страница размещается на GitHub Pages и работает только на стороне браузера, без сервера. GitHub Pages раздаёт сайт из папки `/docs` ветки `main`, все файлы страницы лежат в `docs/`.
 - Код — HTML и JavaScript без фреймворков.
 - Код пишется по правилам плагина Ponytail.
 
@@ -21,7 +21,13 @@
 
 ## Вопросы
 
-Вопросы игры — все вопросы из `idea/test-questions.md`: строка, вопрос к ней, варианты ответа и отметка правильного. Название языка для каждой строки берётся из таблицы «Строки для игры» в `idea/it-works-on-my-machine-idea.md`. Вопросы идут в случайном порядке и за игру не повторяются.
+Вопросы идут в случайном порядке и за игру не повторяются. У каждого вопроса — строка, язык, вопрос к строке и варианты ответа; правильный вариант отмечен.
+
+1. Строка `console.log([1, 2, 10].sort())`, язык JavaScript. Вопрос: «Что выведется?» Варианты: `[1, 2, 10]`; `[1, 10, 2]` — правильный; `[10, 2, 1]`; `[2, 1, 10]`.
+2. Строка `echo "5" + "5";`, язык PHP. Вопрос: «Что напечатается?» Варианты: `55`; `10` — правильный; `5 + 5`; `5`.
+3. Строка `+++[>++<-]`, язык Brainfuck. Вопрос: «Что получится во второй ячейке?» Варианты: `3`; `5`; `6` — правильный; `9`.
+4. Строка `10 PRINT "HI": GOTO 10`, язык BASIC. Вопрос: «Что произойдёт?» Варианты: «HI напечатается один раз»; «HI напечатается десять раз»; «HI будет печататься без конца» — правильный; «Появится ошибка: нет строки 20».
+5. Строка `let 🐶 = "гав"; print(🐶)`, язык Swift. Вопрос: «Что выведется?» Варианты: `гав` — правильный; `🐶`; `"гав"`; `🐶 гав`.
 
 ## Очки
 
@@ -58,15 +64,52 @@
 
 Исполнитель: frontend-developer.
 
+#### Порядок сборки
+
+1. Создать папку `docs/` в корне проекта, в ней файл `docs/index.html`, и вставить в него каркас из подраздела «Разметка».
+2. Вставить стили из подраздела «Оформление» между `<style>` и `</style>`.
+3. Вставить код между `<script>` и `</script>`: сначала блоки из подразделов «Данные в начале кода», «Элементы страницы», «Состояние», затем блоки из подраздела «Код функций», в порядке, в каком они идут в плане.
+
 #### Файлы
 
-Вся страница — один файл `index.html` в корне проекта: разметка, стили в `<style>` в `<head>`, код в `<script>` в конце `<body>`. Других файлов страница не загружает: ни шрифтов, ни скриптов, ни картинок. GitHub Pages раздаёт сайт из корня ветки `main`, поэтому входная страница — `index.html` в корне.
+Вся страница — один файл `docs/index.html`: разметка, стили в `<style>` в `<head>`, код в `<script>` в конце `<body>`. Других файлов страница не загружает: ни шрифтов, ни скриптов, ни картинок. GitHub Pages раздаёт сайт из папки `/docs` ветки `main`, поэтому входная страница — `docs/index.html`.
 
 #### Разметка
 
 - `<html lang="ru">`, `<meta charset="utf-8">`, `<meta name="viewport" content="width=device-width, initial-scale=1">`, `<title>It works on my machine</title>`.
 - В `<body>` два элемента: `<main id="game">` и `<p id="rotate">Поверните телефон горизонтально</p>`.
 - Внутри `#game` по порядку: `<header id="status">` — строка состояния; `<p id="lang">` — название языка; `<div id="line" class="line">` — строка из ячеек; `<p id="question">` — вопрос к строке или итог игры; `<div id="options">` — варианты ответа; `<p id="summary">` — итог вопроса; `<nav id="actions">` — кнопки действий.
+
+Каркас файла `docs/index.html` целиком; стили и код вставляются на места строк `/* styles */` и `// code`, эти строки удаляются:
+
+```html
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>It works on my machine</title>
+    <style>
+/* styles */
+    </style>
+</head>
+<body>
+    <main id="game">
+        <header id="status"></header>
+        <p id="lang"></p>
+        <div id="line" class="line"></div>
+        <p id="question"></p>
+        <div id="options"></div>
+        <p id="summary"></p>
+        <nav id="actions"></nav>
+    </main>
+    <p id="rotate">Поверните телефон горизонтально</p>
+    <script>
+// code
+    </script>
+</body>
+</html>
+```
 
 #### Оформление
 
@@ -80,9 +123,170 @@
 - `button`: фон `transparent`, цвет `inherit`, шрифт `inherit`, `border: 0`, `padding: 8px 12px`. `button:active`: фон `--fg`, цвет `--bg`. Текст кнопки действия — `[ Название ]`.
 - `#actions`: `margin-top: auto`, `display: flex`, `gap: 16px`.
 - `#options`: `display: grid`, `grid-template-columns: 1fr 1fr`, `gap: 8px`. Кнопка варианта `.option`: `text-align: left`, `border: 1px solid var(--dim)`, текст `> вариант`. `.option.correct`: фон `--fg`, цвет `--bg`. `.option.wrong`: цвет `--err`, `border-color: var(--err)`. `.option:disabled`: цвет как у включённой (`color: inherit`, `opacity: 1`), чтобы отметки читались.
-- `#rotate`: `display: none`. В `@media (orientation: portrait)`: `#game { display: none }`, `#rotate { display: flex; height: 100dvh; align-items: center; justify-content: center; margin: 0; padding: 16px; text-align: center }`.
+- `#rotate`: `display: none`. В `@media (orientation: portrait)`: `#game { display: none }`, `#rotate { display: flex; height: 100dvh; align-items: center; justify-content: center; margin: 0; padding: 16px; box-sizing: border-box; text-align: center }`.
+- Правило `.option:disabled` стоит в стилях раньше `.option.correct` и `.option.wrong`.
+
+Стили целиком, вставляются между `<style>` и `</style>`:
+
+```css
+:root {
+    --bg: #000;
+    --fg: #33ff66;
+    --dim: #1f7a3a;
+    --closed: #0f2a17;
+    --err: #ff5555;
+}
+
+html,
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--fg);
+    font-family: ui-monospace, Menlo, Consolas, monospace;
+    font-size: 16px;
+    touch-action: manipulation;
+}
+
+p {
+    margin: 0;
+}
+
+p:empty {
+    display: none;
+}
+
+#game {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    height: 100dvh;
+    padding: 16px;
+    box-sizing: border-box;
+}
+
+#line {
+    --cell: min(calc((100vw - 32px) / var(--n) / 1.3), 12vh);
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    white-space: nowrap;
+    font-size: var(--cell);
+}
+
+#line.small {
+    flex: none;
+    justify-content: flex-start;
+    font-size: calc(var(--cell) * 0.5);
+}
+
+.cell {
+    position: relative;
+    display: inline-block;
+    width: 1.1em;
+    height: 1.4em;
+    line-height: 1.4em;
+    margin: 0 0.1em;
+    text-align: center;
+}
+
+.closed {
+    background: var(--closed);
+}
+
+.reveal::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--fg);
+    animation: cursor 250ms steps(1, end) forwards;
+}
+
+@keyframes cursor {
+    from {
+        opacity: 1;
+    }
+    to {
+        opacity: 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .reveal::after {
+        animation-timing-function: linear;
+    }
+}
+
+button {
+    padding: 8px 12px;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+}
+
+button:active {
+    background: var(--fg);
+    color: var(--bg);
+}
+
+#actions {
+    margin-top: auto;
+    display: flex;
+    gap: 16px;
+}
+
+#options {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+}
+
+.option {
+    border: 1px solid var(--dim);
+    text-align: left;
+}
+
+.option:disabled {
+    color: inherit;
+    opacity: 1;
+}
+
+.option.correct {
+    background: var(--fg);
+    color: var(--bg);
+}
+
+.option.wrong {
+    border-color: var(--err);
+    color: var(--err);
+}
+
+#rotate {
+    display: none;
+}
+
+@media (orientation: portrait) {
+    #game {
+        display: none;
+    }
+
+    #rotate {
+        display: flex;
+        height: 100dvh;
+        align-items: center;
+        justify-content: center;
+        margin: 0;
+        padding: 16px;
+        box-sizing: border-box;
+        text-align: center;
+    }
+}
+```
 
 #### Данные в начале кода
+
+Первый блок кода внутри `<script>`, с первой строки:
 
 ```js
 // Language price by reveal step; share = [min, max] of non-space chars open after the step.
@@ -95,21 +299,82 @@ const STEPS = [
 const ANSWER_POINTS = 50;
 ```
 
-Массив `QUESTIONS` — пять объектов `{ line, lang, question, options, correct }` в порядке файла `idea/test-questions.md`. `options` — четыре варианта в порядке файла, без обратных кавычек; `correct` — текст правильного варианта, совпадает с одним из `options` посимвольно. Названия языков — из таблицы «Строки для игры»:
+Массив `QUESTIONS` — пять объектов `{ line, lang, question, options, correct }` с данными из раздела плана «Вопросы», в том же порядке. `options` — четыре варианта в том же порядке, без обратных кавычек; `correct` — текст правильного варианта, совпадает с одним из `options` посимвольно. Вставляется сразу после `ANSWER_POINTS`:
 
-| `line` | `lang` | `question` | `correct` |
-|---|---|---|---|
-| `console.log([1, 2, 10].sort())` | JavaScript | Что выведется? | `[1, 10, 2]` |
-| `echo "5" + "5";` | PHP | Что напечатается? | `10` |
-| `+++[>++<-]` | Brainfuck | Что получится во второй ячейке? | `6` |
-| `10 PRINT "HI": GOTO 10` | BASIC | Что произойдёт? | HI будет печататься без конца |
-| `let 🐶 = "гав"; print(🐶)` | Swift | Что выведется? | `гав` |
+```js
+const QUESTIONS = [
+    {
+        line: 'console.log([1, 2, 10].sort())',
+        lang: 'JavaScript',
+        question: 'Что выведется?',
+        options: ['[1, 2, 10]', '[1, 10, 2]', '[10, 2, 1]', '[2, 1, 10]'],
+        correct: '[1, 10, 2]',
+    },
+    {
+        line: 'echo "5" + "5";',
+        lang: 'PHP',
+        question: 'Что напечатается?',
+        options: ['55', '10', '5 + 5', '5'],
+        correct: '10',
+    },
+    {
+        line: '+++[>++<-]',
+        lang: 'Brainfuck',
+        question: 'Что получится во второй ячейке?',
+        options: ['3', '5', '6', '9'],
+        correct: '6',
+    },
+    {
+        line: '10 PRINT "HI": GOTO 10',
+        lang: 'BASIC',
+        question: 'Что произойдёт?',
+        options: [
+            'HI напечатается один раз',
+            'HI напечатается десять раз',
+            'HI будет печататься без конца',
+            'Появится ошибка: нет строки 20',
+        ],
+        correct: 'HI будет печататься без конца',
+    },
+    {
+        line: 'let 🐶 = "гав"; print(🐶)',
+        lang: 'Swift',
+        question: 'Что выведется?',
+        options: ['гав', '🐶', '"гав"', '🐶 гав'],
+        correct: 'гав',
+    },
+];
+```
 
-`MAX_SCORE = QUESTIONS.length * (STEPS[0].points + ANSWER_POINTS)` — 750.
+`MAX_SCORE` — константа прототипа, 750. Вставляется сразу после `QUESTIONS`:
+
+```js
+const MAX_SCORE = QUESTIONS.length * (STEPS[0].points + ANSWER_POINTS); // 750
+```
+
+#### Элементы страницы
+
+Вставляется сразу после `MAX_SCORE`:
+
+```js
+const statusEl = document.getElementById('status');
+const langEl = document.getElementById('lang');
+const lineEl = document.getElementById('line');
+const questionEl = document.getElementById('question');
+const optionsEl = document.getElementById('options');
+const summaryEl = document.getElementById('summary');
+const actionsEl = document.getElementById('actions');
+```
 
 #### Состояние
 
 Переменные модуля: `order` (вопросы в случайном порядке), `index` (номер текущего вопроса с нуля), `score`, `step` (индекс в `STEPS`), `cells` (элементы ячеек текущей строки), `langPoints`, `answerPoints`.
+
+Вставляется сразу после элементов страницы:
+
+```js
+let order, index, score, step, cells, langPoints, answerPoints;
+```
 
 #### Функции
 
@@ -131,6 +396,246 @@ const ANSWER_POINTS = 50;
 
 Элементы `#status`, `#lang`, `#line`, `#question`, `#options`, `#summary`, `#actions` берутся один раз через `document.getElementById` в константы `statusEl`, `langEl`, `lineEl`, `questionEl`, `optionsEl`, `summaryEl`, `actionsEl` перед объявлением функций. Тексты в DOM пишутся через `textContent`, списки детей заменяются через `replaceChildren`.
 
+Как функции связаны, по ходу игры:
+
+```
+newGame → startQuestion → openStep(false) → openCell
+                        → showStatus
+                        → showGuessActions → setActions
+кнопка «Ещё»            → more → openStep(true) → openCell; showStatus; showGuessActions
+кнопка «Открыть» или «Показать ответ» → reveal → openCell; setActions
+кнопки «Верно», «Неверно» → judgeLang → showStatus; setActions([])
+кнопка варианта         → answer → showStatus; setActions
+кнопка «Следующий вопрос» → nextQuestion → startQuestion или finish
+кнопка «Сыграть ещё»    → newGame
+```
+
+`openStep` и `showGuessActions` берут закрытые ячейки через `closedCells`, `openStep` перемешивает их через `shuffle`, `newGame` и `judgeLang` тоже вызывают `shuffle`.
+
+#### Код функций
+
+Блоки ниже вставляются в `<script>` сразу после строки `let order, ...` из подраздела «Состояние», подряд, в том порядке, в каком идут здесь, с пустой строкой между блоками.
+
+`shuffle`:
+
+```js
+function shuffle(items) {
+    const copy = [...items];
+    for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+    }
+    return copy;
+}
+```
+
+`setActions`:
+
+```js
+function setActions(buttons) {
+    actionsEl.replaceChildren(...buttons.map(([name, handler]) => {
+        const button = document.createElement('button');
+        button.textContent = `[ ${name} ]`;
+        button.onclick = handler;
+        return button;
+    }));
+}
+```
+
+`showStatus`:
+
+```js
+function showStatus() {
+    statusEl.textContent = `Вопрос ${index + 1} из ${order.length} · Счёт ${score} из ${MAX_SCORE} · Язык: ${STEPS[step].points}`;
+}
+```
+
+`newGame`:
+
+```js
+function newGame() {
+    order = shuffle(QUESTIONS);
+    index = 0;
+    score = 0;
+    startQuestion();
+}
+```
+
+`startQuestion`:
+
+```js
+function startQuestion() {
+    const chars = Array.from(order[index].line);
+    step = 0;
+    langEl.textContent = '';
+    questionEl.textContent = '';
+    optionsEl.replaceChildren();
+    summaryEl.textContent = '';
+    lineEl.classList.remove('small');
+    lineEl.style.setProperty('--n', chars.length);
+    cells = chars.map((ch) => {
+        const cell = document.createElement('span');
+        cell.className = 'cell';
+        if (ch !== ' ') {
+            cell.classList.add('closed');
+            cell.dataset.ch = ch;
+        }
+        return cell;
+    });
+    lineEl.replaceChildren(...cells);
+    openStep(false);
+    showStatus();
+    showGuessActions();
+}
+```
+
+`closedCells`:
+
+```js
+function closedCells() {
+    return cells.filter((cell) => cell.classList.contains('closed'));
+}
+```
+
+`openStep`:
+
+```js
+function openStep(animate) {
+    const [min, max] = STEPS[step].share;
+    const total = cells.filter((cell) => cell.dataset.ch).length;
+    const closed = closedCells();
+    const share = min + Math.random() * (max - min);
+    const target = Math.round(total * share);
+    const count = Math.max(1, target - (total - closed.length));
+    shuffle(closed).slice(0, count).forEach((cell) => openCell(cell, animate));
+}
+```
+
+`openCell`:
+
+```js
+function openCell(cell, animate) {
+    cell.classList.remove('closed');
+    cell.textContent = cell.dataset.ch;
+    cell.classList.toggle('reveal', animate);
+}
+```
+
+`showGuessActions`:
+
+```js
+function showGuessActions() {
+    if (closedCells().length === 0) {
+        setActions([['Показать ответ', reveal]]);
+    } else {
+        setActions([['Ещё', more], ['Открыть', reveal]]);
+    }
+}
+```
+
+`more`:
+
+```js
+function more() {
+    step++;
+    openStep(true);
+    showStatus();
+    showGuessActions();
+}
+```
+
+`reveal`:
+
+```js
+function reveal() {
+    langPoints = STEPS[step].points;
+    closedCells().forEach((cell) => openCell(cell, true));
+    langEl.textContent = `> ${order[index].lang}`;
+    setActions([
+        ['Верно', () => judgeLang(true)],
+        ['Неверно', () => judgeLang(false)],
+    ]);
+}
+```
+
+`judgeLang`:
+
+```js
+function judgeLang(isRight) {
+    const { question, options } = order[index];
+    if (!isRight) {
+        langPoints = 0;
+    }
+    score += langPoints;
+    showStatus();
+    lineEl.classList.add('small');
+    questionEl.textContent = question;
+    optionsEl.replaceChildren(...shuffle(options).map((option) => {
+        const button = document.createElement('button');
+        button.className = 'option';
+        button.textContent = `> ${option}`;
+        button.dataset.option = option;
+        button.onclick = () => answer(option);
+        return button;
+    }));
+    setActions([]);
+}
+```
+
+`answer`:
+
+```js
+function answer(choice) {
+    const { correct } = order[index];
+    answerPoints = choice === correct ? ANSWER_POINTS : 0;
+    score += answerPoints;
+    showStatus();
+    for (const button of optionsEl.children) {
+        button.disabled = true;
+        if (button.dataset.option === correct) {
+            button.classList.add('correct');
+        } else if (button.dataset.option === choice) {
+            button.classList.add('wrong');
+        }
+    }
+    summaryEl.textContent = `${answerPoints ? 'Верно' : 'Неверно'}. Правильный ответ: ${correct}. Язык +${langPoints}, ответ +${answerPoints}, счёт ${score} из ${MAX_SCORE}.`;
+    setActions([['Следующий вопрос', nextQuestion]]);
+}
+```
+
+`nextQuestion`:
+
+```js
+function nextQuestion() {
+    index++;
+    if (index < order.length) {
+        startQuestion();
+    } else {
+        finish();
+    }
+}
+```
+
+`finish`:
+
+```js
+function finish() {
+    statusEl.textContent = '';
+    langEl.textContent = '';
+    lineEl.replaceChildren();
+    optionsEl.replaceChildren();
+    summaryEl.textContent = '';
+    questionEl.textContent = `Игра окончена. Счёт ${score} из ${MAX_SCORE}`;
+    setActions([['Сыграть ещё', newGame]]);
+}
+```
+
+Последняя строка внутри `<script>`, после `finish`, — запуск игры при загрузке страницы:
+
+```js
+newGame();
+```
+
 ### README
 
 Результат: `README.md` описывает проект, его структуру и как открыть страницу.
@@ -140,9 +645,33 @@ const ANSWER_POINTS = 50;
 `README.md` в корне проекта, на русском, разделы:
 
 - заголовок `# it-works-on-my-machine` и абзац: что это за игра — игра в духе «Поля чудес» про строки кода, ведущий держит телефон горизонтально, игрок угадывает язык по частично открытой строке кода (чем меньше символов открыто, тем больше очков), затем отвечает на вопрос о строке;
-- «Как открыть» — открыть `index.html` в браузере двойным щелчком, сервер и сборка не нужны; на GitHub Pages сайт раздаётся из корня ветки `main`, входная страница — `index.html`;
-- «Структура» — список: `index.html` — страница игры целиком (разметка, стили, код); `idea/` — описание идеи и вопросы игры; `plans/` — планы работ;
-- «Как менять очки и вопросы» — очки и доли открытия задаются списком `STEPS` и константой `ANSWER_POINTS` в начале кода в `index.html`, вопросы — массивом `QUESTIONS` там же.
+- «Как открыть» — открыть `docs/index.html` в браузере двойным щелчком, сервер и сборка не нужны; на GitHub Pages сайт раздаётся из папки `/docs` ветки `main`, входная страница — `docs/index.html`;
+- «Структура» — список: `docs/index.html` — страница игры целиком (разметка, стили, код); `idea/` — описание идеи и вопросы игры; `plans/` — планы работ;
+- «Как менять очки и вопросы» — очки и доли открытия задаются списком `STEPS` и константой `ANSWER_POINTS` в начале кода в `docs/index.html`, вопросы — массивом `QUESTIONS` там же.
+
+Текст файла `README.md` целиком; файл создаётся в корне проекта, в него вставляется всё содержимое блока ниже:
+
+````markdown
+# it-works-on-my-machine
+
+Игра в духе «Поля чудес» про строки кода. Ведущий держит телефон горизонтально и показывает игроку строку кода, часть символов которой открыта. Игрок угадывает язык программирования: чем меньше символов открыто, тем больше очков. Затем игрок отвечает на вопрос о строке.
+
+## Как открыть
+
+Открыть `docs/index.html` в браузере двойным щелчком: сервер и сборка не нужны.
+
+На GitHub Pages сайт раздаётся из папки `/docs` ветки `main`, входная страница — `docs/index.html`.
+
+## Структура
+
+- `docs/index.html` — страница игры целиком: разметка, стили и код.
+- `idea/` — описание идеи и вопросы игры.
+- `plans/` — планы работ.
+
+## Как менять очки и вопросы
+
+Очки и доли открытия строки задаются списком `STEPS` и константой `ANSWER_POINTS` в начале кода в `docs/index.html`. Вопросы задаются массивом `QUESTIONS` там же.
+````
 
 ### Репозиторий и публикация
 
