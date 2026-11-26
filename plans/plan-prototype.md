@@ -76,7 +76,7 @@
 
 #### Разметка
 
-- `<html lang="ru">`, `<meta charset="utf-8">`, `<meta name="viewport" content="width=device-width, initial-scale=1">`, `<title>It works on my machine</title>`.
+- `<html lang="ru">`, `<meta charset="utf-8">`, `<meta name="viewport" content="width=device-width, initial-scale=1">`, `<title>it-works-on-my-machine</title>`.
 - В `<body>` два элемента: `<main id="game">` и `<p id="rotate">Поверните телефон горизонтально</p>`.
 - Внутри `#game` по порядку: `<header id="status">` — строка состояния; `<p id="lang">` — название языка; `<div id="line" class="line">` — строка из ячеек; `<p id="question">` — вопрос к строке или итог игры; `<div id="options">` — варианты ответа; `<p id="summary">` — итог вопроса; `<nav id="actions">` — кнопки действий.
 
@@ -88,7 +88,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>It works on my machine</title>
+    <title>it-works-on-my-machine</title>
     <style>
 /* styles */
     </style>
