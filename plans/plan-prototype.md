@@ -23,11 +23,11 @@
 
 Вопросы идут в случайном порядке и за игру не повторяются. У каждого вопроса — строка, язык, вопрос к строке и варианты ответа; правильный вариант отмечен.
 
-1. Строка `console.log([1, 2, 10].sort())`, язык JavaScript. Вопрос: «Что выведется?» Варианты: `[1, 2, 10]`; `[1, 10, 2]` — правильный; `[10, 2, 1]`; `[2, 1, 10]`.
-2. Строка `echo "5" + "5";`, язык PHP. Вопрос: «Что напечатается?» Варианты: `55`; `10` — правильный; `5 + 5`; `5`.
-3. Строка `+++[>++<-]`, язык Brainfuck. Вопрос: «Что получится во второй ячейке?» Варианты: `3`; `5`; `6` — правильный; `9`.
-4. Строка `10 PRINT "HI": GOTO 10`, язык BASIC. Вопрос: «Что произойдёт?» Варианты: «HI напечатается один раз»; «HI напечатается десять раз»; «HI будет печататься без конца» — правильный; «Появится ошибка: нет строки 20».
-5. Строка `let 🐶 = "гав"; print(🐶)`, язык Swift. Вопрос: «Что выведется?» Варианты: `гав` — правильный; `🐶`; `"гав"`; `🐶 гав`.
+1. Строка `console.log([1, 2, 10].sort())`, язык JavaScript. Вопрос: «Что выведется?» Варианты: `[1, 10, 2]` — правильный; `13`; `1210`.
+2. Строка `<?php echo "5" + "5";`, язык PHP. Вопрос: «Что напечатается?» Варианты: `55`; `10` — правильный; `5 + 5`.
+3. Строка `+++[>++<-]`, язык Brainfuck. Вопрос: «Что получится во второй ячейке?» Варианты: `5`; `0`; `6` — правильный.
+4. Строка `10 PRINT "HI": GOTO 10`, язык BASIC. Вопрос: «Что произойдёт?» Варианты: «HI напечатается 10 раз»; «HI будет печататься без конца» — правильный; «Программа напечатает HI и перейдёт к строке 20».
+5. Строка `let 🐶 = "гав"; print(🐶)`, язык Swift. Вопрос: «Что выведется?» Варианты: `гав` — правильный; `🐶`; `🐶 = гав`.
 
 ## Очки
 
@@ -122,7 +122,7 @@
 - Курсор открытия: `.reveal::after` — `content: ''`, `position: absolute`, `inset: 0`, `background: var(--fg)`, `animation: cursor 250ms steps(1, end) forwards`; `@keyframes cursor { from { opacity: 1 } to { opacity: 0 } }`. Курсор горит 250ms на месте символа и гаснет, под ним остаётся символ. В `@media (prefers-reduced-motion: reduce)` у `.reveal::after` стоит `animation-timing-function: linear`: курсор плавно гаснет вместо вспышки. Других анимаций и переходов на странице нет.
 - `button`: фон `transparent`, цвет `inherit`, шрифт `inherit`, `border: 0`, `padding: 8px 12px`. `button:active`: фон `--fg`, цвет `--bg`. Текст кнопки действия — `[ Название ]`.
 - `#actions`: `margin-top: auto`, `display: flex`, `gap: 16px`.
-- `#options`: `display: grid`, `grid-template-columns: 1fr 1fr`, `gap: 8px`. Кнопка варианта `.option`: `text-align: left`, `border: 1px solid var(--dim)`, текст `> вариант`. `.option.correct`: фон `--fg`, цвет `--bg`. `.option.wrong`: цвет `--err`, `border-color: var(--err)`. `.option:disabled`: цвет как у включённой (`color: inherit`, `opacity: 1`), чтобы отметки читались.
+- `#options`: `display: grid`, `grid-template-columns: repeat(3, 1fr)`, `gap: 8px` — три варианта в один ряд, длинный вариант переносится внутри своей кнопки. Кнопка варианта `.option`: `text-align: left`, `border: 1px solid var(--dim)`, текст `> вариант`. `.option.correct`: фон `--fg`, цвет `--bg`. `.option.wrong`: цвет `--err`, `border-color: var(--err)`. `.option:disabled`: цвет как у включённой (`color: inherit`, `opacity: 1`), чтобы отметки читались.
 - `#rotate`: `display: none`. В `@media (orientation: portrait)`: `#game { display: none }`, `#rotate { display: flex; height: 100dvh; align-items: center; justify-content: center; margin: 0; padding: 16px; box-sizing: border-box; text-align: center }`.
 - Правило `.option:disabled` стоит в стилях раньше `.option.correct` и `.option.wrong`.
 
@@ -238,7 +238,7 @@ button:active {
 
 #options {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(3, 1fr);
     gap: 8px;
 }
 
@@ -299,7 +299,7 @@ const STEPS = [
 const ANSWER_POINTS = 50;
 ```
 
-Массив `QUESTIONS` — пять объектов `{ line, lang, question, options, correct }` с данными из раздела плана «Вопросы», в том же порядке. `options` — четыре варианта в том же порядке, без обратных кавычек; `correct` — текст правильного варианта, совпадает с одним из `options` посимвольно. Вставляется сразу после `ANSWER_POINTS`:
+Массив `QUESTIONS` — пять объектов `{ line, lang, question, options, correct }` с данными из раздела плана «Вопросы», в том же порядке. `options` — три варианта в том же порядке, без обратных кавычек; `correct` — текст правильного варианта, совпадает с одним из `options` посимвольно. Вставляется сразу после `ANSWER_POINTS`:
 
 ```js
 const QUESTIONS = [
@@ -307,21 +307,21 @@ const QUESTIONS = [
         line: 'console.log([1, 2, 10].sort())',
         lang: 'JavaScript',
         question: 'Что выведется?',
-        options: ['[1, 2, 10]', '[1, 10, 2]', '[10, 2, 1]', '[2, 1, 10]'],
+        options: ['[1, 10, 2]', '13', '1210'],
         correct: '[1, 10, 2]',
     },
     {
-        line: 'echo "5" + "5";',
+        line: '<?php echo "5" + "5";',
         lang: 'PHP',
         question: 'Что напечатается?',
-        options: ['55', '10', '5 + 5', '5'],
+        options: ['55', '10', '5 + 5'],
         correct: '10',
     },
     {
         line: '+++[>++<-]',
         lang: 'Brainfuck',
         question: 'Что получится во второй ячейке?',
-        options: ['3', '5', '6', '9'],
+        options: ['5', '0', '6'],
         correct: '6',
     },
     {
@@ -329,10 +329,9 @@ const QUESTIONS = [
         lang: 'BASIC',
         question: 'Что произойдёт?',
         options: [
-            'HI напечатается один раз',
-            'HI напечатается десять раз',
+            'HI напечатается 10 раз',
             'HI будет печататься без конца',
-            'Появится ошибка: нет строки 20',
+            'Программа напечатает HI и перейдёт к строке 20',
         ],
         correct: 'HI будет печататься без конца',
     },
@@ -340,7 +339,7 @@ const QUESTIONS = [
         line: 'let 🐶 = "гав"; print(🐶)',
         lang: 'Swift',
         question: 'Что выведется?',
-        options: ['гав', '🐶', '"гав"', '🐶 гав'],
+        options: ['гав', '🐶', '🐶 = гав'],
         correct: 'гав',
     },
 ];
@@ -380,17 +379,17 @@ let order, index, score, step, cells, langPoints, answerPoints;
 
 - `shuffle(items)` — копия массива, перемешанная алгоритмом Фишера — Йетса.
 - `setActions(buttons)` — заменяет содержимое `#actions` кнопками из списка пар `[название, обработчик]`; текст кнопки `[ название ]`. Пустой список убирает все кнопки.
-- `showStatus()` — пишет в `#status`: `Вопрос {index + 1} из {order.length} · Счёт {score} из {MAX_SCORE} · Язык: {STEPS[step].points}`.
+- `showStatus(langText)` — пишет в `#status`: `Вопрос {index + 1} из {order.length} · Счёт {score} из {MAX_SCORE} · {langText}`. До оценки языка `langText` — цена языка `Язык: {STEPS[step].points}`, после оценки — начисленные за язык очки `Язык +{langPoints}`.
 - `newGame()` — `order = shuffle(QUESTIONS)`, `index = 0`, `score = 0`, вызывает `startQuestion()`. Вызывается при загрузке страницы.
-- `startQuestion()` — `step = 0`; очищает `#lang`, `#question`, `#options`, `#summary`; снимает с `#line` класс `small`; ставит `--n` = число символов строки. Символы строки получает через `Array.from(line)`, чтобы эмодзи был одним символом. Для каждого символа создаёт `<span class="cell">`: пробел — пустая ячейка без класса `closed`; иной символ — пустая ячейка с классом `closed` и символом в `data-ch`. Затем `openStep(false)`, `showStatus()`, `showGuessActions()`.
+- `startQuestion()` — `step = 0`; очищает `#lang`, `#question`, `#options`, `#summary`; снимает с `#line` класс `small`; ставит `--n` = число символов строки. Символы строки получает через `Array.from(line)`, чтобы эмодзи был одним символом. Для каждого символа создаёт `<span class="cell">`: пробел — пустая ячейка без класса `closed`; иной символ — пустая ячейка с классом `closed` и символом в `data-ch`. Затем `openStep(false)`, `showStatus` с ценой языка, `showGuessActions()`.
 - `closedCells()` — ячейки из `cells` с классом `closed`.
 - `openStep(animate)` — открывает символы до доли шага `step`. `total` — число ячеек с `data-ch`, `closed` — `closedCells()`. Доля `share = min + Math.random() * (max - min)` из `STEPS[step].share`; `target = Math.round(total * share)`; число открываемых `count = Math.max(1, target - (total - closed.length))`. Открывает первые `count` ячеек из `shuffle(closed)` функцией `openCell`.
 - `openCell(cell, animate)` — снимает класс `closed`, пишет в ячейку `cell.dataset.ch`; при `animate` добавляет класс `reveal`.
 - `showGuessActions()` — если закрытых ячеек нет: кнопка «Показать ответ» → `reveal`; иначе кнопки «Ещё» → `more` и «Открыть» → `reveal`.
-- `more()` — `step++`, `openStep(true)`, `showStatus()`, `showGuessActions()`.
+- `more()` — `step++`, `openStep(true)`, `showStatus` с ценой языка, `showGuessActions()`.
 - `reveal()` — `langPoints = STEPS[step].points`; открывает все закрытые ячейки через `openCell(cell, true)`; пишет в `#lang` `> {lang}`; кнопки «Верно» → `judgeLang(true)` и «Неверно» → `judgeLang(false)`.
-- `judgeLang(isRight)` — при `false` `langPoints = 0`; `score += langPoints`; `showStatus()`; добавляет `#line` класс `small`; пишет вопрос в `#question`; в `#options` кладёт кнопки `.option` с текстом `> вариант` и вариантом в `data-option` для `shuffle(options)`, обработчик — `answer(вариант)`; `setActions([])`.
-- `answer(choice)` — `answerPoints = choice === correct ? ANSWER_POINTS : 0`; `score += answerPoints`; `showStatus()`. Всем кнопкам вариантов ставит `disabled`; кнопке, у которой `data-option` равен правильному варианту, — класс `correct`, кнопке выбранного неверного — класс `wrong`. В `#summary`: `{Верно | Неверно}. Правильный ответ: {correct}. Язык +{langPoints}, ответ +{answerPoints}, счёт {score} из {MAX_SCORE}.` Кнопка «Следующий вопрос» → `nextQuestion`.
+- `judgeLang(isRight)` — при `false` `langPoints = 0`; `score += langPoints`; `showStatus` с начисленными за язык очками; добавляет `#line` класс `small`; пишет вопрос в `#question`; в `#options` кладёт кнопки `.option` с текстом `> вариант` и вариантом в `data-option` для `shuffle(options)`, обработчик — `answer(вариант)`; `setActions([])`.
+- `answer(choice)` — `answerPoints = choice === correct ? ANSWER_POINTS : 0`; `score += answerPoints`; `showStatus` с начисленными за язык очками. Всем кнопкам вариантов ставит `disabled`; кнопке, у которой `data-option` равен правильному варианту, — класс `correct`, кнопке выбранного неверного — класс `wrong`. В `#summary`: `{Верно | Неверно}. Правильный ответ: {correct}. Язык +{langPoints}, ответ +{answerPoints}, счёт {score} из {MAX_SCORE}.` Кнопка «Следующий вопрос» → `nextQuestion`.
 - `nextQuestion()` — `index++`; если `index < order.length` — `startQuestion()`, иначе `finish()`.
 - `finish()` — очищает `#status`, `#lang`, `#line`, `#options`, `#summary`; пишет в `#question` `Игра окончена. Счёт {score} из {MAX_SCORE}`; кнопка «Сыграть ещё» → `newGame`.
 
@@ -445,8 +444,8 @@ function setActions(buttons) {
 `showStatus`:
 
 ```js
-function showStatus() {
-    statusEl.textContent = `Вопрос ${index + 1} из ${order.length} · Счёт ${score} из ${MAX_SCORE} · Язык: ${STEPS[step].points}`;
+function showStatus(langText) {
+    statusEl.textContent = `Вопрос ${index + 1} из ${order.length} · Счёт ${score} из ${MAX_SCORE} · ${langText}`;
 }
 ```
 
@@ -484,7 +483,7 @@ function startQuestion() {
     });
     lineEl.replaceChildren(...cells);
     openStep(false);
-    showStatus();
+    showStatus(`Язык: ${STEPS[step].points}`);
     showGuessActions();
 }
 ```
@@ -539,7 +538,7 @@ function showGuessActions() {
 function more() {
     step++;
     openStep(true);
-    showStatus();
+    showStatus(`Язык: ${STEPS[step].points}`);
     showGuessActions();
 }
 ```
@@ -567,7 +566,7 @@ function judgeLang(isRight) {
         langPoints = 0;
     }
     score += langPoints;
-    showStatus();
+    showStatus(`Язык +${langPoints}`);
     lineEl.classList.add('small');
     questionEl.textContent = question;
     optionsEl.replaceChildren(...shuffle(options).map((option) => {
@@ -589,7 +588,7 @@ function answer(choice) {
     const { correct } = order[index];
     answerPoints = choice === correct ? ANSWER_POINTS : 0;
     score += answerPoints;
-    showStatus();
+    showStatus(`Язык +${langPoints}`);
     for (const button of optionsEl.children) {
         button.disabled = true;
         if (button.dataset.option === correct) {

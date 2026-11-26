@@ -1,0 +1,119 @@
+[
+  {
+    "code": "console.log([1, 2, 10].sort())",
+    "question": "Что выведется?",
+    "options": [
+      { "text": "[1, 10, 2]", "correct": true },
+      { "text": "13", "correct": false },
+      { "text": "1210", "correct": false }
+    ]
+  },
+  {
+    "code": "<?php echo \"5\" + \"5\";",
+    "question": "Что напечатается?",
+    "options": [
+      { "text": "55", "correct": false },
+      { "text": "10", "correct": true },
+      { "text": "5 + 5", "correct": false }
+    ]
+  },
+  {
+    "code": "+++[>++<-]",
+    "question": "Что получится во второй ячейке?",
+    "options": [
+      { "text": "5", "correct": false },
+      { "text": "0", "correct": false },
+      { "text": "6", "correct": true }
+    ]
+  },
+  {
+    "code": "10 PRINT \"HI\": GOTO 10",
+    "question": "Что произойдёт?",
+    "options": [
+      { "text": "HI напечатается 10 раз", "correct": false },
+      { "text": "HI будет печататься без конца", "correct": true },
+      { "text": "Программа напечатает HI и перейдёт к строке 20", "correct": false }
+    ]
+  },
+  {
+    "code": "let 🐶 = \"гав\"; print(🐶)",
+    "question": "Что выведется?",
+    "options": [
+      { "text": "гав", "correct": true },
+      { "text": "🐶", "correct": false },
+      { "text": "🐶 = гав", "correct": false }
+    ]
+  },
+  {
+    "code": "(lambda x: x * 2)(21)",
+    "question": "Что вернётся?",
+    "options": [
+      { "text": "2121", "correct": false },
+      { "text": "42", "correct": true },
+      { "text": "x * 2", "correct": false }
+    ]
+  },
+  {
+    "code": "typeof null",
+    "question": "Что получится?",
+    "options": [
+      { "text": "\"null\"", "correct": false },
+      { "text": "undefined", "correct": false },
+      { "text": "\"object\"", "correct": true }
+    ]
+  },
+  {
+    "code": "class Dog; def say = \"гав\"; end; Dog.new.say",
+    "question": "Что вернётся?",
+    "options": [
+      { "text": "\"гав\"", "correct": true },
+      { "text": "Новая собака по имени say", "correct": false },
+      { "text": "nil", "correct": false }
+    ]
+  },
+  {
+    "code": "$s = str_repeat(\"ла\", 3);",
+    "question": "Чему будет равна $s?",
+    "options": [
+      { "text": "\"ла3\"", "correct": false },
+      { "text": "\"лалала\"", "correct": true },
+      { "text": "6", "correct": false }
+    ]
+  },
+  {
+    "code": "?- length([а, б, в], N).",
+    "question": "Что ответит программа?",
+    "options": [
+      { "text": "N = абв", "correct": false },
+      { "text": "true", "correct": false },
+      { "text": "N = 3", "correct": true }
+    ]
+  },
+  {
+    "code": "SELECT name FROM users ORDER BY age DESC LIMIT 1;",
+    "question": "Что вернёт запрос?",
+    "options": [
+      { "text": "Имя самого старшего пользователя", "correct": true },
+      { "text": "Имя самого младшего пользователя", "correct": false },
+      { "text": "Возраст первого пользователя в таблице", "correct": false }
+    ]
+  },
+  {
+    "code": "\\d+ в строке a12b345",
+    "question": "Что найдётся?",
+    "options": [
+      { "text": "12345", "correct": false },
+      { "text": "12 и 345", "correct": true },
+      { "text": "a, b", "correct": false }
+    ]
+  },
+  {
+    "code": "filter even [1..10]",
+    "question": "Что получится?",
+    "options": [
+      { "text": "[1, 3, 5, 7, 9]", "correct": false },
+      { "text": "5", "correct": false },
+      { "text": "[2, 4, 6, 8, 10]", "correct": true }
+    ]
+  }
+]
