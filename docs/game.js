@@ -147,6 +147,8 @@ function answer(choice) {
     showStatus(answerPoints ? `+${answerPoints}` : `Ещё +${ANSWER_POINTS} за ответ`, lang);
     for (const button of optionsEl.children) {
         button.disabled = true;
+        button.classList.toggle('correct', !answerPoints && button.dataset.option === correct);
+        button.classList.toggle('chosen', button.dataset.option === choice);
         if (button.dataset.option === choice) {
             const mark = document.createElement('span');
             mark.className = answerPoints ? 'positive' : 'negative';

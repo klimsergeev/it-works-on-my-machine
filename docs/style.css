@@ -234,8 +234,19 @@ button {
     margin-right: 11ch;
 }
 
+/* After the answer: the chosen option stays bright, the right one (if missed) is half-bright green, the rest fade */
 .option:disabled {
     cursor: default;
+    opacity: 0.2;
+}
+
+.option.chosen {
+    opacity: 1;
+}
+
+.option.correct {
+    opacity: 0.5;
+    color: var(--positive);
 }
 
 .option .positive {
