@@ -222,7 +222,13 @@ button {
 }
 
 .closed {
-    color: var(--closed);
+    color: transparent;
+    background: var(--closed);
+}
+
+/* Adjacent closed cells: a dark line between them shows how many are hidden */
+.closed + .closed {
+    box-shadow: inset calc(2 * var(--u)) 0 #111111;
 }
 
 #lang {

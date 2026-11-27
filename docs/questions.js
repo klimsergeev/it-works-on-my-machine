@@ -1,9 +1,10 @@
-// Language price by reveal step; share = [min, max] of non-space chars open after the step.
+// Language price by reveal step; share = [min, max] of non-space chars open at the start.
+// Each "open part" opens half of the closed chars, the last step opens the whole line.
 const STEPS = [
     { share: [0.25, 0.35], points: 100 },
-    { share: [0.4, 0.4], points: 70 },
-    { share: [0.6, 0.6], points: 40 },
-    { share: [1, 1], points: 10 },
+    { points: 70 },
+    { points: 40 },
+    { points: 10 },
 ];
 const ANSWER_POINTS = 50;
 const QUESTIONS = [
