@@ -1,12 +1,13 @@
 const MAX_SCORE = QUESTIONS.length * (STEPS[0].points + ANSWER_POINTS); // 750
 const startEl = document.getElementById('start');
 const gameEl = document.getElementById('game');
-const statusEl = document.getElementById('status');
+const statusQuestionEl = document.getElementById('status-question');
+const statusScoreEl = document.getElementById('status-score');
+const statusNoteEl = document.getElementById('status-note');
 const langEl = document.getElementById('lang');
 const lineEl = document.getElementById('line');
 const questionEl = document.getElementById('question');
 const optionsEl = document.getElementById('options');
-const summaryEl = document.getElementById('summary');
 const actionsEl = document.getElementById('actions');
 const finalEl = document.getElementById('final');
 const finalScoreEl = document.getElementById('final-score');
@@ -36,12 +37,10 @@ function setActions(buttons, target = actionsEl) {
     }));
 }
 
-function showStatus(langText) {
-    statusEl.replaceChildren(...[`Вопрос ${index + 1}`, langText, `Счёт: ${score}`].map((text) => {
-        const span = document.createElement('span');
-        span.textContent = text;
-        return span;
-    }));
+function showStatus(note, label = `Вопрос ${index + 1}`) {
+    statusQuestionEl.textContent = label;
+    statusScoreEl.textContent = `Счёт: ${score}`;
+    statusNoteEl.textContent = note;
 }
 
 function newGame() {
@@ -57,9 +56,9 @@ function startQuestion() {
     const chars = Array.from(order[index].line);
     step = 0;
     langEl.textContent = '';
-    questionEl.textContent = 'Что это за синтаксис?';
+    questionEl.textContent = 'Чей синтаксис?';
     optionsEl.replaceChildren();
-    summaryEl.textContent = '';
+    gameEl.classList.remove('answering');
     cells = chars.map((ch) => {
         const cell = document.createElement('span');
         cell.textContent = ch;
@@ -126,12 +125,14 @@ function judgeLang(isRight) {
         langPoints = 0;
     }
     score += langPoints;
-    showStatus(`Язык +${langPoints}`);
+    gameEl.classList.add('answering');
+    showStatus(`Ещё +${ANSWER_POINTS} за ответ`, order[index].lang);
+    langEl.textContent = '';
     questionEl.textContent = question;
     optionsEl.replaceChildren(...shuffle(options).map((option) => {
         const button = document.createElement('button');
         button.className = 'option';
-        button.textContent = `> ${option}`;
+        button.textContent = `• ${option}`;
         button.dataset.option = option;
         button.onclick = () => answer(option);
         return button;
@@ -140,20 +141,20 @@ function judgeLang(isRight) {
 }
 
 function answer(choice) {
-    const { correct } = order[index];
+    const { correct, resultPhrase, lang } = order[index];
     answerPoints = choice === correct ? ANSWER_POINTS : 0;
     score += answerPoints;
-    showStatus(`Язык +${langPoints}`);
+    showStatus(answerPoints ? `+${answerPoints}` : `Ещё +${ANSWER_POINTS} за ответ`, lang);
     for (const button of optionsEl.children) {
         button.disabled = true;
-        if (button.dataset.option === correct) {
-            button.classList.add('correct');
-        } else if (button.dataset.option === choice) {
-            button.classList.add('wrong');
+        if (button.dataset.option === choice) {
+            const mark = document.createElement('span');
+            mark.className = answerPoints ? 'positive' : 'negative';
+            mark.textContent = answerPoints ? `# Правильно! +${answerPoints}` : `# Неверно, ${resultPhrase} ${correct}`;
+            button.append(' ', mark);
         }
     }
-    summaryEl.textContent = `${answerPoints ? 'Верно' : 'Неверно'}. Правильный ответ: ${correct}. Язык +${langPoints}, ответ +${answerPoints}, счёт ${score} из ${MAX_SCORE}.`;
-    setActions([['Следующий вопрос', nextQuestion]]);
+    setActions([['Дальше', nextQuestion]]);
 }
 
 function nextQuestion() {

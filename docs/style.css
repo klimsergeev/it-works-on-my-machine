@@ -11,8 +11,16 @@
     --accent: #8484eb;
     --muted: #7e7ea3;
     --closed: #1e1e28;
+    --positive: #26cd58;
+    --negative: #f95721;
     /* One Figma pixel: the 800×360 frame is the viewport, scaled to fit it */
     --u: min(100vw / 800, 100dvh / 360);
+    /* Text scale: small (status), medium (answer screen header), base (body, options), large (code line, title) */
+    --fs-small: calc(12 * var(--u));
+    --fs-medium: calc(16 * var(--u));
+    --fs-base: calc(20 * var(--u));
+    --fs-large: calc(24 * var(--u));
+    --lh-large: calc(48 * var(--u));
 }
 
 html,
@@ -23,6 +31,8 @@ body {
     background: var(--bg);
     color: var(--text);
     font-family: 'GitLab Mono', ui-monospace, Menlo, Consolas, monospace;
+    font-size: var(--fs-base);
+    line-height: normal;
     font-weight: 200;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
@@ -86,17 +96,19 @@ button {
     gap: calc(16 * var(--u));
 }
 
+#intro h1,
+#line {
+    font-size: var(--fs-large);
+    line-height: var(--lh-large);
+}
+
 #intro h1 {
-    font-size: calc(24 * var(--u));
-    line-height: calc(48 * var(--u));
     white-space: nowrap;
 }
 
 #intro nav {
     display: flex;
     justify-content: space-between;
-    font-size: calc(20 * var(--u));
-    line-height: calc(26 * var(--u));
 }
 
 /* Question screen */
@@ -107,49 +119,42 @@ button {
     left: calc(47 * var(--u));
     right: calc(47 * var(--u));
     display: flex;
+    align-items: flex-start;
     justify-content: space-between;
-    font-size: calc(16 * var(--u));
-    line-height: calc(21 * var(--u));
+    font-size: var(--fs-small);
     white-space: nowrap;
     color: var(--muted);
 }
 
-/* The middle item (language price) is centered on the screen regardless of side widths */
-#status span:nth-child(2) {
-    position: absolute;
-    left: 50%;
-    transform: translateX(-50%);
-    color: var(--text);
+#status div {
+    display: flex;
+    flex-direction: column;
+    gap: calc(8 * var(--u));
+}
+
+#status-note {
+    color: var(--positive);
+    text-align: right;
 }
 
 #center {
     position: absolute;
-    top: calc(50% - 7.5 * var(--u));
+    top: calc(50% - 8 * var(--u));
     left: calc(47 * var(--u));
     right: calc(47 * var(--u));
     transform: translateY(-50%);
     display: flex;
     flex-direction: column;
     align-items: center;
-    /* States not in the design (language, options, summary) sit tighter so the block fits between status and actions */
     gap: calc(8 * var(--u));
     text-align: center;
 }
 
 #question {
-    margin-bottom: calc(8 * var(--u));
-    font-size: calc(20 * var(--u));
-    line-height: calc(26 * var(--u));
     color: var(--muted);
 }
 
-#center:has(#options:not(:empty)) #question {
-    margin-bottom: 0;
-}
-
 #line {
-    font-size: calc(24 * var(--u));
-    line-height: calc(48 * var(--u));
     white-space: pre;
 }
 
@@ -162,18 +167,57 @@ button {
 }
 
 #lang {
-    font-size: calc(20 * var(--u));
-    line-height: calc(26 * var(--u));
     color: var(--accent);
 }
 
-#options {
+/* Answer screen: header with language, code line higher, options list at the bottom */
+
+#game.answering #status {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: 1fr auto 1fr;
+    font-size: var(--fs-medium);
+}
+
+#game.answering #status div {
+    display: contents;
+}
+
+#game.answering #status-question {
+    grid-column: 1;
+    grid-row: 1;
+    color: var(--accent);
+}
+
+#game.answering #status-note {
+    grid-column: 2;
+    grid-row: 1;
+    color: var(--text);
+}
+
+#game.answering #status-score {
+    grid-column: 3;
+    grid-row: 1;
+    text-align: right;
+}
+
+#game.answering #center {
+    top: calc(50% - 41 * var(--u));
+}
+
+#game.answering #actions {
+    justify-content: flex-end;
+    color: var(--text);
+}
+
+#options {
+    position: absolute;
+    bottom: calc(32 * var(--u));
+    left: calc(47 * var(--u));
+    right: calc(47 * var(--u));
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
     gap: calc(16 * var(--u));
-    width: 100%;
-    font-size: calc(16 * var(--u));
-    line-height: calc(21 * var(--u));
 }
 
 #options:empty {
@@ -182,25 +226,24 @@ button {
 
 .option {
     text-align: left;
+    color: var(--text);
+}
+
+/* The last row shares its line with the "next" button: leave room for its 10 characters */
+.option:last-child {
+    margin-right: 11ch;
 }
 
 .option:disabled {
     cursor: default;
 }
 
-.option.correct {
-    color: var(--accent);
+.option .positive {
+    color: var(--positive);
 }
 
-.option.wrong {
-    color: var(--muted);
-    text-decoration: line-through;
-}
-
-#summary {
-    font-size: calc(16 * var(--u));
-    line-height: calc(21 * var(--u));
-    color: var(--muted);
+.option .negative {
+    color: var(--negative);
 }
 
 #actions,
@@ -210,11 +253,11 @@ button {
     left: calc(47 * var(--u));
     right: calc(47 * var(--u));
     display: flex;
+    align-items: center;
     justify-content: space-between;
-    font-size: calc(20 * var(--u));
-    line-height: calc(26 * var(--u));
     white-space: nowrap;
     text-transform: uppercase;
+    color: var(--muted);
 }
 
 /* Final screen */
@@ -228,8 +271,6 @@ button {
     display: flex;
     flex-direction: column;
     gap: calc(16 * var(--u));
-    font-size: calc(20 * var(--u));
-    line-height: calc(26 * var(--u));
 }
 
 #final-text p:first-child {
