@@ -176,6 +176,11 @@ function finish() {
 }
 
 document.getElementById('start-button').onclick = () => {
+    // Fullscreen needs a user gesture; if unavailable or rejected, the game goes on as is
+    const root = document.documentElement;
+    if (root.requestFullscreen && !document.fullscreenElement) {
+        root.requestFullscreen().catch(() => {});
+    }
     startEl.hidden = true;
     newGame();
 };
