@@ -176,11 +176,14 @@ function finish() {
 }
 
 document.getElementById('start-button').onclick = () => {
-    // Fullscreen needs a user gesture; if unavailable or rejected, the game goes on as is
+    // Fullscreen needs a user gesture; the landscape lock works only in fullscreen.
+    // If either is unavailable or rejected, the game goes on as is
     const root = document.documentElement;
-    if (root.requestFullscreen && !document.fullscreenElement) {
-        root.requestFullscreen().catch(() => {});
-    }
+    const entering = root.requestFullscreen && !document.fullscreenElement ? root.requestFullscreen() : Promise.resolve();
+    entering
+        .catch(() => {})
+        .then(() => screen.orientation.lock('landscape'))
+        .catch(() => {});
     startEl.hidden = true;
     newGame();
 };
