@@ -40,23 +40,37 @@ function setActions(buttons, target = actionsEl) {
     }));
 }
 
-// Prints a portrait line by line; the interval shrinks from 80 to 30 ms
+const PORTRAIT_MS = 3000;
+const FLASH_MS = 150;
+const BATCH_MS = 75;
+
+// Shows a portrait in random flashes: a batch of hidden characters lights up as a block, then becomes the real
+// character. The batches are sized so that the last one turns real exactly at PORTRAIT_MS
 function typePortrait(el, text) {
-    clearTimeout(el.typing);
+    cancelAnimationFrame(el.typing);
     if (reduceMotion.matches) {
         el.textContent = text;
         return;
     }
-    const lines = text.split('\n');
-    let shown = 0;
-    const next = () => {
-        shown++;
-        el.textContent = lines.slice(0, shown).join('\n');
-        if (shown < lines.length) {
-            el.typing = setTimeout(next, 80 - 50 * (shown - 1) / (lines.length - 2));
+    const chars = Array.from(text);
+    const batches = (PORTRAIT_MS - FLASH_MS) / BATCH_MS + 1;
+    const hidden = shuffle(chars.flatMap((ch, i) => (/\s/.test(ch) ? [] : [i])));
+    const startAt = chars.map(() => -1);
+    hidden.forEach((i, n) => { startAt[i] = Math.floor(n * batches / hidden.length) * BATCH_MS; });
+    const t0 = performance.now();
+    const frame = () => {
+        const t = performance.now() - t0;
+        if (t >= PORTRAIT_MS) {
+            el.textContent = text;
+            return;
         }
+        el.textContent = chars.map((ch, i) => {
+            if (startAt[i] < 0 || t >= startAt[i] + FLASH_MS) return ch;
+            return t < startAt[i] ? ' ' : '█';
+        }).join('');
+        el.typing = requestAnimationFrame(frame);
     };
-    next();
+    frame();
 }
 
 // Floating score change: the label shakes and takes the loss or gain color for a moment
@@ -164,6 +178,7 @@ function reveal() {
 
 function judgeLang(isRight) {
     const { question, options } = order[index];
+    const lost = isRight ? 0 : langPoints;
     if (!isRight) {
         langPoints = 0;
     }
@@ -171,6 +186,7 @@ function judgeLang(isRight) {
     gameEl.classList.add('answering');
     showStatus(`Ещё +${ANSWER_POINTS} за ответ`, order[index].lang);
     if (langPoints) showDelta(statusScoreEl, `+${langPoints}`, 'gain');
+    if (lost) showDelta(statusNoteEl, `−${lost}`, 'loss');
     questionEl.textContent = question;
     questionEl.classList.remove('lang');
     optionsEl.replaceChildren(...shuffle(options).map((option) => {

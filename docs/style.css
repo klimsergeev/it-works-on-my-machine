@@ -263,7 +263,7 @@ button {
 #game.answering #status-note {
     grid-column: 2;
     grid-row: 1;
-    color: var(--text);
+    color: var(--positive);
 }
 
 #game.answering #status-score {
@@ -455,6 +455,48 @@ button {
     animation: shake 200ms var(--ease-in-out), tint 400ms;
 }
 
+/* A loss stays for a second: the label is red while the "−N" is out on its left */
+.shake.loss {
+    animation: shake 200ms var(--ease-in-out), tint 1200ms;
+}
+
+.delta.loss {
+    right: 100%;
+    bottom: auto;
+    margin-right: calc(8 * var(--u));
+    animation: delta-loss 1600ms var(--ease-out) forwards;
+}
+
+/* Slides out of the label in 200 ms, stays 1000 ms, then rises and fades in 400 ms */
+@keyframes delta-loss {
+    0% {
+        opacity: 0;
+        transform: translateX(100%);
+    }
+    12.5%,
+    75% {
+        opacity: 1;
+        transform: none;
+    }
+    100% {
+        opacity: 0;
+        transform: translateY(-100%);
+    }
+}
+
+@keyframes delta-loss-fade {
+    0% {
+        opacity: 0;
+    }
+    12.5%,
+    75% {
+        opacity: 1;
+    }
+    100% {
+        opacity: 0;
+    }
+}
+
 /* The label keeps the tint only while the animation runs, then returns to its own color */
 @keyframes tint {
     from,
@@ -516,7 +558,15 @@ button {
         animation: tint 400ms;
     }
 
+    .shake.loss {
+        animation: tint 1200ms;
+    }
+
     .delta {
         animation-name: delta-fade;
+    }
+
+    .delta.loss {
+        animation-name: delta-loss-fade;
     }
 }
