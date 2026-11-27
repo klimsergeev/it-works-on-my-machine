@@ -362,16 +362,16 @@ button {
 }
 
 @media (orientation: portrait) {
-    /* The first screen has its own vertical frame 360×800; the other screens ask to turn the phone */
+    /* Only the first screen has a vertical frame 360×800 (a tap there enters fullscreen); the other screens ask to turn the phone */
     :root {
         --u: min(100vw / 360, 100dvh / 800);
     }
 
-    .screen:not(#start, #modes) {
+    .screen:not(#start) {
         display: none;
     }
 
-    body:has(#start[hidden]):has(#modes[hidden]) #rotate {
+    body:has(#start[hidden]) #rotate {
         display: flex;
         height: 100%;
         align-items: center;
@@ -406,27 +406,5 @@ button {
         gap: calc(24 * var(--u));
         font-size: var(--fs-large);
         line-height: normal;
-    }
-
-    /* Options screen: the same vertical frame; the picture sits lower right, the text stays on the left */
-    #modes-back {
-        left: calc(24 * var(--u));
-    }
-
-    #modes-portrait {
-        top: calc(130 * var(--u));
-        right: calc(-130 * var(--u));
-    }
-
-    #modes-title {
-        top: calc(32 * var(--u) + 48 * var(--u));
-        left: calc(24 * var(--u));
-    }
-
-    #modes-list {
-        top: calc(32 * var(--u) + 120 * var(--u));
-        bottom: auto;
-        left: calc(24 * var(--u));
-        font-size: var(--fs-medium);
     }
 }

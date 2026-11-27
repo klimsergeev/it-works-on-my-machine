@@ -184,7 +184,7 @@ function finish() {
     setActions([['Сыграть ещё', newGame]], finalActionsEl);
 }
 
-function launch(size) {
+function enterFullscreen() {
     // Fullscreen needs a user gesture; the landscape lock works only in fullscreen.
     // If either is unavailable or rejected, the game goes on as is
     const root = document.documentElement;
@@ -193,6 +193,11 @@ function launch(size) {
         .catch(() => {})
         .then(() => screen.orientation.lock('landscape'))
         .catch(() => {});
+}
+
+function launch(size) {
+    // Harmless if fullscreen is already on
+    enterFullscreen();
     startEl.hidden = true;
     modesEl.hidden = true;
     roundSize = size;
@@ -201,6 +206,7 @@ function launch(size) {
 
 document.getElementById('start-button').onclick = () => launch(DEFAULT_ROUND_SIZE);
 document.getElementById('options-button').onclick = () => {
+    enterFullscreen();
     startEl.hidden = true;
     modesEl.hidden = false;
 };
