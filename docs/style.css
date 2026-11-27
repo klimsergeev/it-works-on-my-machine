@@ -203,7 +203,8 @@ button {
     color: var(--muted);
 }
 
-#actions {
+#actions,
+#final-actions {
     position: absolute;
     bottom: calc(32 * var(--u));
     left: calc(47 * var(--u));
@@ -214,6 +215,35 @@ button {
     line-height: calc(26 * var(--u));
     white-space: nowrap;
     text-transform: uppercase;
+}
+
+/* Final screen */
+
+#final-text {
+    position: absolute;
+    top: calc(50% - 7.5 * var(--u));
+    left: calc(47 * var(--u));
+    right: calc(47 * var(--u));
+    transform: translateY(-50%);
+    display: flex;
+    flex-direction: column;
+    gap: calc(16 * var(--u));
+    font-size: calc(20 * var(--u));
+    line-height: calc(26 * var(--u));
+}
+
+#final-text p:first-child {
+    color: var(--muted);
+}
+
+#final-portrait {
+    position: absolute;
+    top: calc(50% - 246 * var(--u));
+    right: calc(-32 * var(--u));
+    font-size: calc(8 * var(--u));
+    line-height: calc(11 * var(--u));
+    font-weight: 300;
+    white-space: pre;
 }
 
 #rotate {

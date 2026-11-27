@@ -74,9 +74,18 @@
         </div>
         <nav id="actions"></nav>
     </main>
+    <section id="final" class="screen" hidden>
+        <div id="final-text">
+            <p>Игра окончена</p>
+            <p id="final-score"></p>
+        </div>
+        <pre id="final-portrait" aria-hidden="true"></pre>
+        <nav id="final-actions"></nav>
+    </section>
     <p id="rotate">Поверните телефон горизонтально</p>
     <!-- Обычные скрипты, не модули: модули не грузятся при открытии файла без сервера -->
     <script src="questions.js"></script>
+    <script src="portraits.js"></script>
     <script src="game.js"></script>
 </body>
 </html>

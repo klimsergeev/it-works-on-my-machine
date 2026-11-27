@@ -8,6 +8,10 @@ const questionEl = document.getElementById('question');
 const optionsEl = document.getElementById('options');
 const summaryEl = document.getElementById('summary');
 const actionsEl = document.getElementById('actions');
+const finalEl = document.getElementById('final');
+const finalScoreEl = document.getElementById('final-score');
+const finalPortraitEl = document.getElementById('final-portrait');
+const finalActionsEl = document.getElementById('final-actions');
 let order, index, score, step, cells, langPoints, answerPoints;
 
 function shuffle(items) {
@@ -20,8 +24,8 @@ function shuffle(items) {
 }
 
 // The first button is the main action: its name is accented, as in the design
-function setActions(buttons) {
-    actionsEl.replaceChildren(...buttons.map(([name, handler], i) => {
+function setActions(buttons, target = actionsEl) {
+    target.replaceChildren(...buttons.map(([name, handler], i) => {
         const button = document.createElement('button');
         const label = document.createElement('span');
         label.textContent = name;
@@ -41,6 +45,8 @@ function showStatus(langText) {
 }
 
 function newGame() {
+    finalEl.hidden = true;
+    gameEl.hidden = false;
     order = shuffle(QUESTIONS);
     index = 0;
     score = 0;
@@ -65,7 +71,7 @@ function startQuestion() {
         return cell;
     });
     lineEl.replaceChildren(...cells);
-    openStep(false);
+    openStep();
     showStatus(`${STEPS[step].points} очков за ответ`);
     showGuessActions();
 }
@@ -74,20 +80,19 @@ function closedCells() {
     return cells.filter((cell) => cell.classList.contains('closed'));
 }
 
-function openStep(animate) {
+function openStep() {
     const [min, max] = STEPS[step].share;
     const total = cells.filter((cell) => cell.dataset.ch).length;
     const closed = closedCells();
     const share = min + Math.random() * (max - min);
     const target = Math.round(total * share);
     const count = Math.max(1, target - (total - closed.length));
-    shuffle(closed).slice(0, count).forEach((cell) => openCell(cell, animate));
+    shuffle(closed).slice(0, count).forEach((cell) => openCell(cell));
 }
 
-function openCell(cell, animate) {
+function openCell(cell) {
     cell.classList.remove('closed');
     cell.textContent = cell.dataset.ch;
-    cell.classList.toggle('reveal', animate);
 }
 
 function showGuessActions() {
@@ -100,14 +105,14 @@ function showGuessActions() {
 
 function more() {
     step++;
-    openStep(true);
+    openStep();
     showStatus(`${STEPS[step].points} очков за ответ`);
     showGuessActions();
 }
 
 function reveal() {
     langPoints = STEPS[step].points;
-    closedCells().forEach((cell) => openCell(cell, true));
+    closedCells().forEach((cell) => openCell(cell));
     langEl.textContent = `> ${order[index].lang}`;
     setActions([
         ['Верно', () => judgeLang(true)],
@@ -161,17 +166,15 @@ function nextQuestion() {
 }
 
 function finish() {
-    statusEl.replaceChildren();
-    langEl.textContent = '';
-    lineEl.replaceChildren();
-    optionsEl.replaceChildren();
-    summaryEl.textContent = '';
-    questionEl.textContent = `Игра окончена. Счёт ${score} из ${MAX_SCORE}`;
-    setActions([['Сыграть ещё', newGame]]);
+    const portrait = score >= 700 ? 'boss' : score >= 550 ? 'happy' : score >= 350 ? 'sad' : 'facepalm';
+    gameEl.hidden = true;
+    finalEl.hidden = false;
+    finalScoreEl.textContent = `Счет ${score} из ${MAX_SCORE}`;
+    finalPortraitEl.textContent = PORTRAITS[portrait];
+    setActions([['Сыграть ещё', newGame]], finalActionsEl);
 }
 
 document.getElementById('start-button').onclick = () => {
     startEl.hidden = true;
-    gameEl.hidden = false;
     newGame();
 };
