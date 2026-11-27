@@ -1,4 +1,4 @@
-// Language price by reveal step; share = [min, max] of non-space chars open at the start.
+// Language price by reveal step; share = [min, max] of chars open at the start, counting neither spaces nor quotes (they are always open).
 // Each "open part" opens half of the closed chars, the last step opens the whole line.
 const STEPS = [
     { share: [0.25, 0.35], points: 100 },

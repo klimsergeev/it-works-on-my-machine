@@ -66,7 +66,8 @@ function startQuestion() {
     cells = chars.map((ch) => {
         const cell = document.createElement('span');
         cell.textContent = ch;
-        if (ch !== ' ') {
+        // Spaces and quotes are open from the start and take no part in the shares
+        if (!' "\'`'.includes(ch)) {
             cell.className = 'closed';
             cell.textContent = '█';
             cell.dataset.ch = ch;
@@ -88,10 +89,7 @@ function openStep() {
         const [min, max] = STEPS[0].share;
         const total = closedCells().length;
         const target = Math.round(total * (min + Math.random() * (max - min)));
-        const quotes = closedCells().filter((cell) => '"\'`'.includes(cell.dataset.ch));
-        quotes.forEach((cell) => openCell(cell));
-        const count = Math.max(0, target - quotes.length);
-        shuffle(closedCells()).slice(0, count).forEach((cell) => openCell(cell));
+        shuffle(closedCells()).slice(0, target).forEach((cell) => openCell(cell));
     } else if (step === STEPS.length - 1) {
         closedCells().forEach((cell) => openCell(cell));
     } else {
