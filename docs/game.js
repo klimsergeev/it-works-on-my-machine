@@ -6,7 +6,6 @@ const gameEl = document.getElementById('game');
 const statusQuestionEl = document.getElementById('status-question');
 const statusScoreEl = document.getElementById('status-score');
 const statusNoteEl = document.getElementById('status-note');
-const langEl = document.getElementById('lang');
 const lineEl = document.getElementById('line');
 const questionEl = document.getElementById('question');
 const optionsEl = document.getElementById('options');
@@ -60,8 +59,8 @@ function newGame() {
 function startQuestion() {
     const chars = Array.from(order[index].line);
     step = 0;
-    langEl.textContent = '';
     questionEl.textContent = 'Чей синтаксис?';
+    questionEl.classList.remove('lang');
     optionsEl.replaceChildren();
     gameEl.classList.remove('answering');
     cells = chars.map((ch) => {
@@ -124,7 +123,9 @@ function more() {
 function reveal() {
     langPoints = STEPS[step].points;
     closedCells().forEach((cell) => openCell(cell));
-    langEl.textContent = `> ${order[index].lang}`;
+    // The label takes the place of the question above the line, so the line does not move
+    questionEl.textContent = `Это ${order[index].lang}`;
+    questionEl.classList.add('lang');
     setActions([
         ['Верно', () => judgeLang(true)],
         ['Неверно', () => judgeLang(false)],
@@ -139,8 +140,8 @@ function judgeLang(isRight) {
     score += langPoints;
     gameEl.classList.add('answering');
     showStatus(`Ещё +${ANSWER_POINTS} за ответ`, order[index].lang);
-    langEl.textContent = '';
     questionEl.textContent = question;
+    questionEl.classList.remove('lang');
     optionsEl.replaceChildren(...shuffle(options).map((option) => {
         const button = document.createElement('button');
         button.className = 'option';

@@ -231,8 +231,8 @@ button {
     box-shadow: inset calc(2 * var(--u)) 0 #111111;
 }
 
-#lang {
-    color: var(--accent);
+#question.lang {
+    color: var(--positive);
 }
 
 /* Answer screen: header with language, code line higher, options list at the bottom */
