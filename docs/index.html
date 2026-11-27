@@ -4,388 +4,79 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>it-works-on-my-machine</title>
-    <style>
-:root {
-    --bg: #000;
-    --fg: #33ff66;
-    --dim: #1f7a3a;
-    --closed: #0f2a17;
-    --err: #ff5555;
-}
-
-html,
-body {
-    margin: 0;
-    background: var(--bg);
-    color: var(--fg);
-    font-family: ui-monospace, Menlo, Consolas, monospace;
-    font-size: 16px;
-    touch-action: manipulation;
-}
-
-p {
-    margin: 0;
-}
-
-p:empty {
-    display: none;
-}
-
-#game {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    height: 100dvh;
-    padding: 16px;
-    box-sizing: border-box;
-}
-
-#line {
-    --cell: min(calc((100vw - 32px) / var(--n) / 1.3), 12vh);
-    flex: 1;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    white-space: nowrap;
-    font-size: var(--cell);
-}
-
-#line.small {
-    flex: none;
-    justify-content: flex-start;
-    font-size: calc(var(--cell) * 0.5);
-}
-
-.cell {
-    position: relative;
-    display: inline-block;
-    width: 1.1em;
-    height: 1.4em;
-    line-height: 1.4em;
-    margin: 0 0.1em;
-    text-align: center;
-}
-
-.closed {
-    background: var(--closed);
-}
-
-.reveal::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: var(--fg);
-    animation: cursor 250ms steps(1, end) forwards;
-}
-
-@keyframes cursor {
-    from {
-        opacity: 1;
-    }
-    to {
-        opacity: 0;
-    }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .reveal::after {
-        animation-timing-function: linear;
-    }
-}
-
-button {
-    padding: 8px 12px;
-    border: 0;
-    background: transparent;
-    color: inherit;
-    font: inherit;
-}
-
-button:active {
-    background: var(--fg);
-    color: var(--bg);
-}
-
-#actions {
-    margin-top: auto;
-    display: flex;
-    gap: 16px;
-}
-
-#options {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 8px;
-}
-
-.option {
-    border: 1px solid var(--dim);
-    text-align: left;
-}
-
-.option:disabled {
-    color: inherit;
-    opacity: 1;
-}
-
-.option.correct {
-    background: var(--fg);
-    color: var(--bg);
-}
-
-.option.wrong {
-    border-color: var(--err);
-    color: var(--err);
-}
-
-#rotate {
-    display: none;
-}
-
-@media (orientation: portrait) {
-    #game {
-        display: none;
-    }
-
-    #rotate {
-        display: flex;
-        height: 100dvh;
-        align-items: center;
-        justify-content: center;
-        margin: 0;
-        padding: 16px;
-        box-sizing: border-box;
-        text-align: center;
-    }
-}
-    </style>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <main id="game">
+    <section id="start" class="screen">
+        <pre id="portrait" aria-hidden="true">                       ...   .   .     .........                ...                       
+                      .                     .............          ..                     
+                           ...   ............           ...                               
+                 .       ..   ....     ...'.......        ..                              
+               ..      .    ........',,,'...                                              
+                        .................'.........,'.''.......                           
+                  .     ..........'','.',',,';::cllcccllccc;,,...                         
+       .....          ......  .........',;,;coxxxxxdddooooolc:;''.                        
+      .'..          . . .......'''.';::cllodO0OkOOOOkxxxdxooocc:'..                       
+      .....        .......';;;,,:coddooxkO0XK00000O00OOkkxxddlcc;..                       
+      .,'        .......,,'.,coooxxxkO00KKKKklkKKO000OOkkkkxdlll;...            ..        
+       ..          ....,::cloooddxkOOOOO0O00OOKK000000OOOOkkxooc'.''.            .        
+       '          .,,:clododxdkkkOO0K000KKX000000O00OOO0OOkxxxoc:c;,.                     
+       .         .;;:cldxxxxkkkO0O00OOO000KO000KK0K0OOOOOkkkOkdolc;'                      
+                .,;,:ldkOOkOOxOO0XX0OKXK0KK0KXXXXXXKK0000OkOOkxddc'.                      
+                ','....,cdO0OkKKKXNKNX0kXKKKXNNXXXXXXXKK0O0OOOkxlcc.            .         
+      .         ,''.';;. ....;loxOKXX0kOWXK0NWNNWNNWWWWNK00OOkkxxdc:,.         ..         
+      .        ';::cdxoddc,',,;:;oO0K0000KOdoxl:lool::cloodxxkkxkkkd:,   . ...'..         
+               :clc...kd. .'dc;',,,o0KWNKkxdoccc:,;,cdxdodddkkOOOOkkl'... ..';'..         
+              .:oo;..cKd  ..0Xcl:,.:OXNX0xkxdol:,cxl;;lxOXNNXKXXKK0Ox:.     .'..          
+              ;lxo,;codooldkxlld:..dOXXXOdxOKOdd0WO. ..l0,:kWWNNXK00kl       ...          
+        .     loxdclodxkxxxxxxl;..l0NNWN0xodO0d:ck0;..,00d,,:0NXNXK0Od.      ....   .     
+        l.   'ooddxdxxOOOOOxdol:;;x0KXNXXKkkkxkxddxkOOkO0XxdloO0KKKK0k.       ...    .    
+       .l. . ;loxxkkkOOkkkxkOxl,.lO0XKKKKXKOXK00000O0O00KK0Oxx00KKKKKo.       ..     .    
+       ':. . :loxxkO000OOOk00d,,dKXKKK0OKKKKXXXXKKKK00K00OkOOO0KKXKXNO;   .   ..  .  ..   
+        ..   :llkxx0K0000K0Kk';xKNWNWWNNKO0XNNNNKXXXKKK00000KKKKXXXNN0;       ..  .....   
+             ;lcdxOO000KKKX0;c:dXWWMWWWMWXOkNWWNNXXXXXKXX0XNXNXO0NNNNX;....,, .   .'''.   
+         .'  .cclokOO000KX0d;xc.oKKXNNkooKW0KNNNNNNXNNNNKNNWNNWWWWWNNXoxcc:,. . . .''     
+           . .:lccdkkO0XK0Oko;:.,loO0kkddo00XNXXXNNNNWWNNWNWWMMWWWWWWXo,,,;:.  ...'.      
+            ..;lccokxOOooxdlc...,xXlld,old0KXXXKNXNNNNNWNWMMMWWWWWWNX0oox0k:..',,.        
+              .cc:lxko;lc;;;...';dO.,d:;oxdO0KKKXXNNNNNNWWWMMWMMWWNW0kKNMXo..,'.          
+               colcdx.,:;::l:clKXOkdOocc;ldoodokOKNWWNNWWWMMMWMMWWWOxXOKWd  ..            
+               ,lllcc.,lcoccc::coOO0kOO000xoxooxkdkNWWWMWMWWWWMMMMO lXX0:  .              
+                :lc.cc,;ll;...',,;;c:lccclodddxd0xoNWMMMWWNNWWMMMO         .              
+                .,,.;c.;loddddooxxxxOkkkkkkxdc.,cxd0NWNWWNNNWNWMd         .               
+                 .'....;lodddxo:;oddkOKNNNXX0Odc.o00X00WWNNXKXN:       ...                
+                  .,....',:dxxd;,,;cdkO0XXKKKKOc:;KKNNKXNNNXN0'        ..                 
+                   .......ckxdoookx0OKKOXXOkdocc,;oOOXXXN0NXK,    .....                   
+                  ;    . .;,,lllkOk0OKXkOOxOdc:.,:oldkKKK0dkK.  .';;'                     
+                  l:     .'.':xx0kxoxl0llx;::od;;oxkx00N0:xWx    ;;,.                     
+                 .:l;   ....'.;cxo:lkdd:,;,,o;;;,l;:dklcdXMW.     .;.                     
+                 .;ccc.    ..,;;cclcldc'.;.c;:c..c,.'cdKXNWx       ..                     
+                  'cll::'.     ....'.., ...;'.''.,,ckKKNNNN;        .                     
+                  .;cllol:;..              ....;oxOKKXXKXXOc'                             
+                  .,:llooolc:;'.      .....;lkkkkOKKKXXKK0dlc.                            
+                   ':clloddddoll;,...;:ldxkxxkxkO0KKXXKKK0xdd                             
+                    ,cclldxkkxxxolc:;,loxxxdkxO0KKKKXKK00Okk;                             </pre>
+        <div id="intro">
+            <h1>it-works-on-my-machine█</h1>
+            <nav>
+                <button type="button">[ OPTIONS ]</button>
+                <button type="button" id="start-button" class="accent">[ START ]</button>
+            </nav>
+        </div>
+    </section>
+    <main id="game" class="screen" hidden>
         <header id="status"></header>
-        <p id="lang"></p>
-        <div id="line" class="line"></div>
-        <p id="question"></p>
-        <div id="options"></div>
-        <p id="summary"></p>
+        <div id="center">
+            <p id="question"></p>
+            <div id="line"></div>
+            <p id="lang"></p>
+            <div id="options"></div>
+            <p id="summary"></p>
+        </div>
         <nav id="actions"></nav>
     </main>
     <p id="rotate">Поверните телефон горизонтально</p>
-    <script>
-// Language price by reveal step; share = [min, max] of non-space chars open after the step.
-const STEPS = [
-    { share: [0.25, 0.35], points: 100 },
-    { share: [0.4, 0.4], points: 70 },
-    { share: [0.6, 0.6], points: 40 },
-    { share: [1, 1], points: 10 },
-];
-const ANSWER_POINTS = 50;
-const QUESTIONS = [
-    {
-        line: 'console.log([1, 2, 10].sort())',
-        lang: 'JavaScript',
-        question: 'Что выведется?',
-        options: ['[1, 10, 2]', '13', '1210'],
-        correct: '[1, 10, 2]',
-    },
-    {
-        line: '<?php echo "5" + "5";',
-        lang: 'PHP',
-        question: 'Что напечатается?',
-        options: ['55', '10', '5 + 5'],
-        correct: '10',
-    },
-    {
-        line: '+++[>++<-]',
-        lang: 'Brainfuck',
-        question: 'Что получится во второй ячейке?',
-        options: ['5', '0', '6'],
-        correct: '6',
-    },
-    {
-        line: '10 PRINT "HI": GOTO 10',
-        lang: 'BASIC',
-        question: 'Что произойдёт?',
-        options: [
-            'HI напечатается 10 раз',
-            'HI будет печататься без конца',
-            'Программа напечатает HI и перейдёт к строке 20',
-        ],
-        correct: 'HI будет печататься без конца',
-    },
-    {
-        line: 'let 🐶 = "гав"; print(🐶)',
-        lang: 'Swift',
-        question: 'Что выведется?',
-        options: ['гав', '🐶', '🐶 = гав'],
-        correct: 'гав',
-    },
-];
-const MAX_SCORE = QUESTIONS.length * (STEPS[0].points + ANSWER_POINTS); // 750
-const statusEl = document.getElementById('status');
-const langEl = document.getElementById('lang');
-const lineEl = document.getElementById('line');
-const questionEl = document.getElementById('question');
-const optionsEl = document.getElementById('options');
-const summaryEl = document.getElementById('summary');
-const actionsEl = document.getElementById('actions');
-let order, index, score, step, cells, langPoints, answerPoints;
-
-function shuffle(items) {
-    const copy = [...items];
-    for (let i = copy.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [copy[i], copy[j]] = [copy[j], copy[i]];
-    }
-    return copy;
-}
-
-function setActions(buttons) {
-    actionsEl.replaceChildren(...buttons.map(([name, handler]) => {
-        const button = document.createElement('button');
-        button.textContent = `[ ${name} ]`;
-        button.onclick = handler;
-        return button;
-    }));
-}
-
-function showStatus(langText) {
-    statusEl.textContent = `Вопрос ${index + 1} из ${order.length} · Счёт ${score} из ${MAX_SCORE} · ${langText}`;
-}
-
-function newGame() {
-    order = shuffle(QUESTIONS);
-    index = 0;
-    score = 0;
-    startQuestion();
-}
-
-function startQuestion() {
-    const chars = Array.from(order[index].line);
-    step = 0;
-    langEl.textContent = '';
-    questionEl.textContent = '';
-    optionsEl.replaceChildren();
-    summaryEl.textContent = '';
-    lineEl.classList.remove('small');
-    lineEl.style.setProperty('--n', chars.length);
-    cells = chars.map((ch) => {
-        const cell = document.createElement('span');
-        cell.className = 'cell';
-        if (ch !== ' ') {
-            cell.classList.add('closed');
-            cell.dataset.ch = ch;
-        }
-        return cell;
-    });
-    lineEl.replaceChildren(...cells);
-    openStep(false);
-    showStatus(`Язык: ${STEPS[step].points}`);
-    showGuessActions();
-}
-
-function closedCells() {
-    return cells.filter((cell) => cell.classList.contains('closed'));
-}
-
-function openStep(animate) {
-    const [min, max] = STEPS[step].share;
-    const total = cells.filter((cell) => cell.dataset.ch).length;
-    const closed = closedCells();
-    const share = min + Math.random() * (max - min);
-    const target = Math.round(total * share);
-    const count = Math.max(1, target - (total - closed.length));
-    shuffle(closed).slice(0, count).forEach((cell) => openCell(cell, animate));
-}
-
-function openCell(cell, animate) {
-    cell.classList.remove('closed');
-    cell.textContent = cell.dataset.ch;
-    cell.classList.toggle('reveal', animate);
-}
-
-function showGuessActions() {
-    if (closedCells().length === 0) {
-        setActions([['Показать ответ', reveal]]);
-    } else {
-        setActions([['Ещё', more], ['Открыть', reveal]]);
-    }
-}
-
-function more() {
-    step++;
-    openStep(true);
-    showStatus(`Язык: ${STEPS[step].points}`);
-    showGuessActions();
-}
-
-function reveal() {
-    langPoints = STEPS[step].points;
-    closedCells().forEach((cell) => openCell(cell, true));
-    langEl.textContent = `> ${order[index].lang}`;
-    setActions([
-        ['Верно', () => judgeLang(true)],
-        ['Неверно', () => judgeLang(false)],
-    ]);
-}
-
-function judgeLang(isRight) {
-    const { question, options } = order[index];
-    if (!isRight) {
-        langPoints = 0;
-    }
-    score += langPoints;
-    showStatus(`Язык +${langPoints}`);
-    lineEl.classList.add('small');
-    questionEl.textContent = question;
-    optionsEl.replaceChildren(...shuffle(options).map((option) => {
-        const button = document.createElement('button');
-        button.className = 'option';
-        button.textContent = `> ${option}`;
-        button.dataset.option = option;
-        button.onclick = () => answer(option);
-        return button;
-    }));
-    setActions([]);
-}
-
-function answer(choice) {
-    const { correct } = order[index];
-    answerPoints = choice === correct ? ANSWER_POINTS : 0;
-    score += answerPoints;
-    showStatus(`Язык +${langPoints}`);
-    for (const button of optionsEl.children) {
-        button.disabled = true;
-        if (button.dataset.option === correct) {
-            button.classList.add('correct');
-        } else if (button.dataset.option === choice) {
-            button.classList.add('wrong');
-        }
-    }
-    summaryEl.textContent = `${answerPoints ? 'Верно' : 'Неверно'}. Правильный ответ: ${correct}. Язык +${langPoints}, ответ +${answerPoints}, счёт ${score} из ${MAX_SCORE}.`;
-    setActions([['Следующий вопрос', nextQuestion]]);
-}
-
-function nextQuestion() {
-    index++;
-    if (index < order.length) {
-        startQuestion();
-    } else {
-        finish();
-    }
-}
-
-function finish() {
-    statusEl.textContent = '';
-    langEl.textContent = '';
-    lineEl.replaceChildren();
-    optionsEl.replaceChildren();
-    summaryEl.textContent = '';
-    questionEl.textContent = `Игра окончена. Счёт ${score} из ${MAX_SCORE}`;
-    setActions([['Сыграть ещё', newGame]]);
-}
-
-newGame();
-    </script>
+    <!-- Обычные скрипты, не модули: модули не грузятся при открытии файла без сервера -->
+    <script src="questions.js"></script>
+    <script src="game.js"></script>
 </body>
 </html>

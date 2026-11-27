@@ -1,0 +1,177 @@
+const MAX_SCORE = QUESTIONS.length * (STEPS[0].points + ANSWER_POINTS); // 750
+const startEl = document.getElementById('start');
+const gameEl = document.getElementById('game');
+const statusEl = document.getElementById('status');
+const langEl = document.getElementById('lang');
+const lineEl = document.getElementById('line');
+const questionEl = document.getElementById('question');
+const optionsEl = document.getElementById('options');
+const summaryEl = document.getElementById('summary');
+const actionsEl = document.getElementById('actions');
+let order, index, score, step, cells, langPoints, answerPoints;
+
+function shuffle(items) {
+    const copy = [...items];
+    for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+    }
+    return copy;
+}
+
+// The first button is the main action: its name is accented, as in the design
+function setActions(buttons) {
+    actionsEl.replaceChildren(...buttons.map(([name, handler], i) => {
+        const button = document.createElement('button');
+        const label = document.createElement('span');
+        label.textContent = name;
+        label.classList.toggle('accent', i === 0);
+        button.append('[ ', label, ' ]');
+        button.onclick = handler;
+        return button;
+    }));
+}
+
+function showStatus(langText) {
+    statusEl.replaceChildren(...[`Вопрос ${index + 1}`, langText, `Счёт: ${score}`].map((text) => {
+        const span = document.createElement('span');
+        span.textContent = text;
+        return span;
+    }));
+}
+
+function newGame() {
+    order = shuffle(QUESTIONS);
+    index = 0;
+    score = 0;
+    startQuestion();
+}
+
+function startQuestion() {
+    const chars = Array.from(order[index].line);
+    step = 0;
+    langEl.textContent = '';
+    questionEl.textContent = 'Что это за синтаксис?';
+    optionsEl.replaceChildren();
+    summaryEl.textContent = '';
+    cells = chars.map((ch) => {
+        const cell = document.createElement('span');
+        cell.textContent = ch;
+        if (ch !== ' ') {
+            cell.className = 'closed';
+            cell.textContent = '█';
+            cell.dataset.ch = ch;
+        }
+        return cell;
+    });
+    lineEl.replaceChildren(...cells);
+    openStep(false);
+    showStatus(`${STEPS[step].points} очков за ответ`);
+    showGuessActions();
+}
+
+function closedCells() {
+    return cells.filter((cell) => cell.classList.contains('closed'));
+}
+
+function openStep(animate) {
+    const [min, max] = STEPS[step].share;
+    const total = cells.filter((cell) => cell.dataset.ch).length;
+    const closed = closedCells();
+    const share = min + Math.random() * (max - min);
+    const target = Math.round(total * share);
+    const count = Math.max(1, target - (total - closed.length));
+    shuffle(closed).slice(0, count).forEach((cell) => openCell(cell, animate));
+}
+
+function openCell(cell, animate) {
+    cell.classList.remove('closed');
+    cell.textContent = cell.dataset.ch;
+    cell.classList.toggle('reveal', animate);
+}
+
+function showGuessActions() {
+    if (closedCells().length === 0) {
+        setActions([['Показать ответ', reveal]]);
+    } else {
+        setActions([['Открыть все', reveal], ['Открыть часть', more]]);
+    }
+}
+
+function more() {
+    step++;
+    openStep(true);
+    showStatus(`${STEPS[step].points} очков за ответ`);
+    showGuessActions();
+}
+
+function reveal() {
+    langPoints = STEPS[step].points;
+    closedCells().forEach((cell) => openCell(cell, true));
+    langEl.textContent = `> ${order[index].lang}`;
+    setActions([
+        ['Верно', () => judgeLang(true)],
+        ['Неверно', () => judgeLang(false)],
+    ]);
+}
+
+function judgeLang(isRight) {
+    const { question, options } = order[index];
+    if (!isRight) {
+        langPoints = 0;
+    }
+    score += langPoints;
+    showStatus(`Язык +${langPoints}`);
+    questionEl.textContent = question;
+    optionsEl.replaceChildren(...shuffle(options).map((option) => {
+        const button = document.createElement('button');
+        button.className = 'option';
+        button.textContent = `> ${option}`;
+        button.dataset.option = option;
+        button.onclick = () => answer(option);
+        return button;
+    }));
+    setActions([]);
+}
+
+function answer(choice) {
+    const { correct } = order[index];
+    answerPoints = choice === correct ? ANSWER_POINTS : 0;
+    score += answerPoints;
+    showStatus(`Язык +${langPoints}`);
+    for (const button of optionsEl.children) {
+        button.disabled = true;
+        if (button.dataset.option === correct) {
+            button.classList.add('correct');
+        } else if (button.dataset.option === choice) {
+            button.classList.add('wrong');
+        }
+    }
+    summaryEl.textContent = `${answerPoints ? 'Верно' : 'Неверно'}. Правильный ответ: ${correct}. Язык +${langPoints}, ответ +${answerPoints}, счёт ${score} из ${MAX_SCORE}.`;
+    setActions([['Следующий вопрос', nextQuestion]]);
+}
+
+function nextQuestion() {
+    index++;
+    if (index < order.length) {
+        startQuestion();
+    } else {
+        finish();
+    }
+}
+
+function finish() {
+    statusEl.replaceChildren();
+    langEl.textContent = '';
+    lineEl.replaceChildren();
+    optionsEl.replaceChildren();
+    summaryEl.textContent = '';
+    questionEl.textContent = `Игра окончена. Счёт ${score} из ${MAX_SCORE}`;
+    setActions([['Сыграть ещё', newGame]]);
+}
+
+document.getElementById('start-button').onclick = () => {
+    startEl.hidden = true;
+    gameEl.hidden = false;
+    newGame();
+};

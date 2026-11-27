@@ -1,0 +1,237 @@
+@font-face {
+    font-family: 'GitLab Mono';
+    src: url('fonts/gitlab-mono.woff2') format('woff2');
+    font-weight: 100 800;
+    font-display: swap;
+}
+
+:root {
+    --bg: #111;
+    --text: #e6e6fa;
+    --accent: #8484eb;
+    --muted: #7e7ea3;
+    --closed: #1e1e28;
+    /* One Figma pixel: the 800×360 frame is the viewport, scaled to fit it */
+    --u: min(100vw / 800, 100dvh / 360);
+}
+
+html,
+body {
+    margin: 0;
+    height: 100%;
+    overflow: hidden;
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'GitLab Mono', ui-monospace, Menlo, Consolas, monospace;
+    font-weight: 200;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    touch-action: manipulation;
+}
+
+p,
+h1,
+pre {
+    margin: 0;
+    font: inherit;
+}
+
+p:empty {
+    display: none;
+}
+
+button {
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    text-transform: inherit;
+    cursor: pointer;
+}
+
+.accent {
+    color: var(--accent);
+}
+
+.screen {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+}
+
+.screen[hidden] {
+    display: none;
+}
+
+/* Start screen */
+
+#portrait {
+    position: absolute;
+    top: calc(50% - 232 * var(--u));
+    right: calc(-46 * var(--u));
+    font-size: calc(7 * var(--u));
+    line-height: calc(9 * var(--u));
+    font-weight: 300;
+    white-space: pre;
+}
+
+#intro {
+    position: absolute;
+    top: calc(50% - 0.5 * var(--u));
+    left: calc(48 * var(--u));
+    transform: translateY(-50%);
+    display: flex;
+    flex-direction: column;
+    gap: calc(16 * var(--u));
+}
+
+#intro h1 {
+    font-size: calc(24 * var(--u));
+    line-height: calc(48 * var(--u));
+    white-space: nowrap;
+}
+
+#intro nav {
+    display: flex;
+    justify-content: space-between;
+    font-size: calc(20 * var(--u));
+    line-height: calc(26 * var(--u));
+}
+
+/* Question screen */
+
+#status {
+    position: absolute;
+    top: calc(32 * var(--u));
+    left: calc(47 * var(--u));
+    right: calc(47 * var(--u));
+    display: flex;
+    justify-content: space-between;
+    font-size: calc(16 * var(--u));
+    line-height: calc(21 * var(--u));
+    white-space: nowrap;
+    color: var(--muted);
+}
+
+/* The middle item (language price) is centered on the screen regardless of side widths */
+#status span:nth-child(2) {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    color: var(--text);
+}
+
+#center {
+    position: absolute;
+    top: calc(50% - 7.5 * var(--u));
+    left: calc(47 * var(--u));
+    right: calc(47 * var(--u));
+    transform: translateY(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    /* States not in the design (language, options, summary) sit tighter so the block fits between status and actions */
+    gap: calc(8 * var(--u));
+    text-align: center;
+}
+
+#question {
+    margin-bottom: calc(8 * var(--u));
+    font-size: calc(20 * var(--u));
+    line-height: calc(26 * var(--u));
+    color: var(--muted);
+}
+
+#center:has(#options:not(:empty)) #question {
+    margin-bottom: 0;
+}
+
+#line {
+    font-size: calc(24 * var(--u));
+    line-height: calc(48 * var(--u));
+    white-space: pre;
+}
+
+#line:empty {
+    display: none;
+}
+
+.closed {
+    color: var(--closed);
+}
+
+#lang {
+    font-size: calc(20 * var(--u));
+    line-height: calc(26 * var(--u));
+    color: var(--accent);
+}
+
+#options {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: calc(16 * var(--u));
+    width: 100%;
+    font-size: calc(16 * var(--u));
+    line-height: calc(21 * var(--u));
+}
+
+#options:empty {
+    display: none;
+}
+
+.option {
+    text-align: left;
+}
+
+.option:disabled {
+    cursor: default;
+}
+
+.option.correct {
+    color: var(--accent);
+}
+
+.option.wrong {
+    color: var(--muted);
+    text-decoration: line-through;
+}
+
+#summary {
+    font-size: calc(16 * var(--u));
+    line-height: calc(21 * var(--u));
+    color: var(--muted);
+}
+
+#actions {
+    position: absolute;
+    bottom: calc(32 * var(--u));
+    left: calc(47 * var(--u));
+    right: calc(47 * var(--u));
+    display: flex;
+    justify-content: space-between;
+    font-size: calc(20 * var(--u));
+    line-height: calc(26 * var(--u));
+    white-space: nowrap;
+    text-transform: uppercase;
+}
+
+#rotate {
+    display: none;
+}
+
+@media (orientation: portrait) {
+    .screen {
+        display: none;
+    }
+
+    #rotate {
+        display: flex;
+        height: 100%;
+        align-items: center;
+        justify-content: center;
+        padding: 16px;
+        box-sizing: border-box;
+        text-align: center;
+    }
+}
