@@ -4,9 +4,18 @@
     "question": "Что выведется?",
     "resultPhrase": "выведется",
     "options": [
-      { "text": "[1, 10, 2]", "correct": true },
-      { "text": "13", "correct": false },
-      { "text": "1210", "correct": false }
+      {
+        "text": "[1, 10, 2]",
+        "correct": true
+      },
+      {
+        "text": "13",
+        "correct": false
+      },
+      {
+        "text": "1210",
+        "correct": false
+      }
     ]
   },
   {
@@ -14,9 +23,18 @@
     "question": "Что напечатается?",
     "resultPhrase": "напечатается",
     "options": [
-      { "text": "55", "correct": false },
-      { "text": "10", "correct": true },
-      { "text": "5 + 5", "correct": false }
+      {
+        "text": "55",
+        "correct": false
+      },
+      {
+        "text": "10",
+        "correct": true
+      },
+      {
+        "text": "5 + 5",
+        "correct": false
+      }
     ]
   },
   {
@@ -24,9 +42,18 @@
     "question": "Что получится во второй ячейке?",
     "resultPhrase": "во второй ячейке получится",
     "options": [
-      { "text": "5", "correct": false },
-      { "text": "0", "correct": false },
-      { "text": "6", "correct": true }
+      {
+        "text": "5",
+        "correct": false
+      },
+      {
+        "text": "0",
+        "correct": false
+      },
+      {
+        "text": "6",
+        "correct": true
+      }
     ]
   },
   {
@@ -34,9 +61,18 @@
     "question": "Что произойдёт?",
     "resultPhrase": "произойдёт так:",
     "options": [
-      { "text": "HI напечатается 10 раз", "correct": false },
-      { "text": "HI будет печататься без конца", "correct": true },
-      { "text": "Программа напечатает HI и перейдёт к строке 20", "correct": false }
+      {
+        "text": "HI напечатается 10 раз",
+        "correct": false
+      },
+      {
+        "text": "HI будет печататься без конца",
+        "correct": true
+      },
+      {
+        "text": "Программа напечатает HI и перейдёт к строке 20",
+        "correct": false
+      }
     ]
   },
   {
@@ -44,9 +80,18 @@
     "question": "Что выведется?",
     "resultPhrase": "выведется",
     "options": [
-      { "text": "гав", "correct": true },
-      { "text": "🐶", "correct": false },
-      { "text": "🐶 = гав", "correct": false }
+      {
+        "text": "гав",
+        "correct": true
+      },
+      {
+        "text": "🐶",
+        "correct": false
+      },
+      {
+        "text": "🐶 = гав",
+        "correct": false
+      }
     ]
   },
   {
@@ -54,9 +99,18 @@
     "question": "Что вернётся?",
     "resultPhrase": "вернётся",
     "options": [
-      { "text": "2121", "correct": false },
-      { "text": "42", "correct": true },
-      { "text": "x * 2", "correct": false }
+      {
+        "text": "2121",
+        "correct": false
+      },
+      {
+        "text": "42",
+        "correct": true
+      },
+      {
+        "text": "x * 2",
+        "correct": false
+      }
     ]
   },
   {
@@ -64,9 +118,18 @@
     "question": "Что получится?",
     "resultPhrase": "получится",
     "options": [
-      { "text": "\"null\"", "correct": false },
-      { "text": "undefined", "correct": false },
-      { "text": "\"object\"", "correct": true }
+      {
+        "text": "\"null\"",
+        "correct": false
+      },
+      {
+        "text": "undefined",
+        "correct": false
+      },
+      {
+        "text": "\"object\"",
+        "correct": true
+      }
     ]
   },
   {
@@ -74,9 +137,18 @@
     "question": "Что вернётся?",
     "resultPhrase": "вернётся",
     "options": [
-      { "text": "\"гав\"", "correct": true },
-      { "text": "Новая собака по имени say", "correct": false },
-      { "text": "nil", "correct": false }
+      {
+        "text": "\"гав\"",
+        "correct": true
+      },
+      {
+        "text": "Новая собака по имени say",
+        "correct": false
+      },
+      {
+        "text": "nil",
+        "correct": false
+      }
     ]
   },
   {
@@ -84,9 +156,18 @@
     "question": "Чему будет равна $s?",
     "resultPhrase": "$s будет равна",
     "options": [
-      { "text": "\"ла3\"", "correct": false },
-      { "text": "\"лалала\"", "correct": true },
-      { "text": "6", "correct": false }
+      {
+        "text": "\"ла3\"",
+        "correct": false
+      },
+      {
+        "text": "\"лалала\"",
+        "correct": true
+      },
+      {
+        "text": "6",
+        "correct": false
+      }
     ]
   },
   {
@@ -94,9 +175,18 @@
     "question": "Что ответит программа?",
     "resultPhrase": "программа ответит",
     "options": [
-      { "text": "N = абв", "correct": false },
-      { "text": "true", "correct": false },
-      { "text": "N = 3", "correct": true }
+      {
+        "text": "N = абв",
+        "correct": false
+      },
+      {
+        "text": "true",
+        "correct": false
+      },
+      {
+        "text": "N = 3",
+        "correct": true
+      }
     ]
   },
   {
@@ -104,9 +194,18 @@
     "question": "Что вернёт запрос?",
     "resultPhrase": "запрос вернёт:",
     "options": [
-      { "text": "Имя самого старшего пользователя", "correct": true },
-      { "text": "Имя самого младшего пользователя", "correct": false },
-      { "text": "Возраст первого пользователя в таблице", "correct": false }
+      {
+        "text": "Имя самого старшего пользователя",
+        "correct": true
+      },
+      {
+        "text": "Имя самого младшего пользователя",
+        "correct": false
+      },
+      {
+        "text": "Возраст первого пользователя в таблице",
+        "correct": false
+      }
     ]
   },
   {
@@ -114,9 +213,18 @@
     "question": "Что найдётся?",
     "resultPhrase": "найдётся",
     "options": [
-      { "text": "12345", "correct": false },
-      { "text": "12 и 345", "correct": true },
-      { "text": "a, b", "correct": false }
+      {
+        "text": "12345",
+        "correct": false
+      },
+      {
+        "text": "12 и 345",
+        "correct": true
+      },
+      {
+        "text": "a, b",
+        "correct": false
+      }
     ]
   },
   {
@@ -124,9 +232,550 @@
     "question": "Что получится?",
     "resultPhrase": "получится",
     "options": [
-      { "text": "[1, 3, 5, 7, 9]", "correct": false },
-      { "text": "5", "correct": false },
-      { "text": "[2, 4, 6, 8, 10]", "correct": true }
+      {
+        "text": "[1, 3, 5, 7, 9]",
+        "correct": false
+      },
+      {
+        "text": "5",
+        "correct": false
+      },
+      {
+        "text": "[2, 4, 6, 8, 10]",
+        "correct": true
+      }
+    ]
+  },
+  {
+    "code": "echo $((2#1010))",
+    "question": "Что выведется?",
+    "resultPhrase": "выведется",
+    "options": [
+      {
+        "text": "1010",
+        "correct": false
+      },
+      {
+        "text": "10",
+        "correct": true
+      },
+      {
+        "text": "2",
+        "correct": false
+      }
+    ]
+  },
+  {
+    "code": "print(sum(range(101)))",
+    "question": "Что напечатается?",
+    "resultPhrase": "напечатается",
+    "options": [
+      {
+        "text": "5050",
+        "correct": true
+      },
+      {
+        "text": "5151",
+        "correct": false
+      },
+      {
+        "text": "101",
+        "correct": false
+      }
+    ]
+  },
+  {
+    "code": "print(\"2\" + \"2\")",
+    "question": "Что выведется?",
+    "resultPhrase": "выведется",
+    "options": [
+      {
+        "text": "4",
+        "correct": false
+      },
+      {
+        "text": "2 + 2",
+        "correct": false
+      },
+      {
+        "text": "22",
+        "correct": true
+      }
+    ]
+  },
+  {
+    "code": "print(10 ~= 9)",
+    "question": "Что получится?",
+    "resultPhrase": "получится",
+    "options": [
+      {
+        "text": "false",
+        "correct": false
+      },
+      {
+        "text": "true",
+        "correct": true
+      },
+      {
+        "text": "1",
+        "correct": false
+      }
+    ]
+  },
+  {
+    "code": "(+ 1 (* 2 3))",
+    "question": "Что получится?",
+    "resultPhrase": "получится",
+    "options": [
+      {
+        "text": "7",
+        "correct": true
+      },
+      {
+        "text": "9",
+        "correct": false
+      },
+      {
+        "text": "6",
+        "correct": false
+      }
+    ]
+  },
+  {
+    "code": "^(ha)+$",
+    "question": "Какая строка подойдёт?",
+    "resultPhrase": "подойдёт строка",
+    "options": [
+      {
+        "text": "haha!",
+        "correct": false
+      },
+      {
+        "text": "ah",
+        "correct": false
+      },
+      {
+        "text": "hahaha",
+        "correct": true
+      }
+    ]
+  },
+  {
+    "code": "SELECT UPPER('cron');",
+    "question": "Что вернёт запрос?",
+    "resultPhrase": "запрос вернёт",
+    "options": [
+      {
+        "text": "cron",
+        "correct": false
+      },
+      {
+        "text": "CRON",
+        "correct": true
+      },
+      {
+        "text": "Все строки таблицы cron",
+        "correct": false
+      }
+    ]
+  },
+  {
+    "code": "color: #ff0000;",
+    "question": "Что произойдёт?",
+    "resultPhrase": "произойдёт так:",
+    "options": [
+      {
+        "text": "Текст станет красным",
+        "correct": true
+      },
+      {
+        "text": "Фон станет красным",
+        "correct": false
+      },
+      {
+        "text": "Текст станет синим",
+        "correct": false
+      }
+    ]
+  },
+  {
+    "code": ":wq",
+    "question": "Что произойдёт?",
+    "resultPhrase": "произойдёт так:",
+    "options": [
+      {
+        "text": "Редактор закроется без сохранения",
+        "correct": false
+      },
+      {
+        "text": "Отменится последнее действие",
+        "correct": false
+      },
+      {
+        "text": "Файл сохранится, и редактор закроется",
+        "correct": true
+      }
+    ]
+  },
+  {
+    "code": "chmod 755 run.sh",
+    "question": "Что получится?",
+    "resultPhrase": "получится так:",
+    "options": [
+      {
+        "text": "Все могут читать, менять и запускать файл",
+        "correct": false
+      },
+      {
+        "text": "Владелец может всё, остальные — читать и запускать",
+        "correct": true
+      },
+      {
+        "text": "Только владелец может читать файл",
+        "correct": false
+      }
+    ]
+  },
+  {
+    "code": "$\\frac{1}{2}$",
+    "question": "Что получится?",
+    "resultPhrase": "получится",
+    "options": [
+      {
+        "text": "Дробь «одна вторая»",
+        "correct": true
+      },
+      {
+        "text": "0.5",
+        "correct": false
+      },
+      {
+        "text": "Текст frac12",
+        "correct": false
+      }
+    ]
+  },
+  {
+    "code": "?- X is 2 + 3.",
+    "question": "Что ответит программа?",
+    "resultPhrase": "программа ответит",
+    "options": [
+      {
+        "text": "X = 2 + 3",
+        "correct": false
+      },
+      {
+        "text": "false",
+        "correct": false
+      },
+      {
+        "text": "X = 5",
+        "correct": true
+      }
+    ]
+  },
+  {
+    "code": "... --- ...",
+    "question": "Что это значит?",
+    "resultPhrase": "это значит",
+    "options": [
+      {
+        "text": "OSO",
+        "correct": false
+      },
+      {
+        "text": "SOS",
+        "correct": true
+      },
+      {
+        "text": "Привет",
+        "correct": false
+      }
+    ]
+  },
+  {
+    "code": "c(1, 2, 3) * 2",
+    "question": "Что получится?",
+    "resultPhrase": "получится",
+    "options": [
+      {
+        "text": "2 4 6",
+        "correct": true
+      },
+      {
+        "text": "1 2 3 1 2 3",
+        "correct": false
+      },
+      {
+        "text": "12",
+        "correct": false
+      }
+    ]
+  },
+  {
+    "code": "fmt.Println(\"go\" + \"go\")",
+    "question": "Что напечатается?",
+    "resultPhrase": "напечатается",
+    "options": [
+      {
+        "text": "go go",
+        "correct": false
+      },
+      {
+        "text": "go + go",
+        "correct": false
+      },
+      {
+        "text": "gogo",
+        "correct": true
+      }
+    ]
+  },
+  {
+    "code": "println!(\"{}\", 2 + 2);",
+    "question": "Что выведется?",
+    "resultPhrase": "выведется",
+    "options": [
+      {
+        "text": "{}",
+        "correct": false
+      },
+      {
+        "text": "4",
+        "correct": true
+      },
+      {
+        "text": "2 + 2",
+        "correct": false
+      }
+    ]
+  },
+  {
+    "code": "MMXXVI",
+    "question": "Сколько это?",
+    "resultPhrase": "это",
+    "options": [
+      {
+        "text": "2026",
+        "correct": true
+      },
+      {
+        "text": "126",
+        "correct": false
+      },
+      {
+        "text": "2016",
+        "correct": false
+      }
+    ]
+  },
+  {
+    "code": "<h1>Привет</h1>",
+    "question": "Что получится?",
+    "resultPhrase": "получится",
+    "options": [
+      {
+        "text": "Ссылка «Привет»",
+        "correct": false
+      },
+      {
+        "text": "«Привет» обычным текстом",
+        "correct": false
+      },
+      {
+        "text": "Крупный заголовок «Привет»",
+        "correct": true
+      }
+    ]
+  },
+  {
+    "code": "**жирный** и _курсив_",
+    "question": "Что получится?",
+    "resultPhrase": "получится",
+    "options": [
+      {
+        "text": "Оба слова станут жирными",
+        "correct": false
+      },
+      {
+        "text": "«жирный» станет жирным, «курсив» — курсивом",
+        "correct": true
+      },
+      {
+        "text": "Звёздочки и подчёркивания останутся как есть",
+        "correct": false
+      }
+    ]
+  },
+  {
+    "code": "Get-Date",
+    "question": "Что произойдёт?",
+    "resultPhrase": "произойдёт так:",
+    "options": [
+      {
+        "text": "Покажутся текущие дата и время",
+        "correct": true
+      },
+      {
+        "text": "Откроется календарь",
+        "correct": false
+      },
+      {
+        "text": "Покажется дата создания файла",
+        "correct": false
+      }
+    ]
+  },
+  {
+    "code": "printf(\"%d\", 10 / 4);",
+    "question": "Что напечатается?",
+    "resultPhrase": "напечатается",
+    "options": [
+      {
+        "text": "2.5",
+        "correct": false
+      },
+      {
+        "text": "3",
+        "correct": false
+      },
+      {
+        "text": "2",
+        "correct": true
+      }
+    ]
+  },
+  {
+    "code": "std::cout << 2 + 3;",
+    "question": "Что выведется?",
+    "resultPhrase": "выведется",
+    "options": [
+      {
+        "text": "23",
+        "correct": false
+      },
+      {
+        "text": "5",
+        "correct": true
+      },
+      {
+        "text": "2 + 3",
+        "correct": false
+      }
+    ]
+  },
+  {
+    "code": "System.out.println(\"Java\" + \"Script\");",
+    "question": "Что напечатается?",
+    "resultPhrase": "напечатается",
+    "options": [
+      {
+        "text": "JavaScript",
+        "correct": true
+      },
+      {
+        "text": "Java Script",
+        "correct": false
+      },
+      {
+        "text": "Java+Script",
+        "correct": false
+      }
+    ]
+  },
+  {
+    "code": "Console.WriteLine(\"C\" + \"#\");",
+    "question": "Что выведется?",
+    "resultPhrase": "выведется",
+    "options": [
+      {
+        "text": "C",
+        "correct": false
+      },
+      {
+        "text": "C + #",
+        "correct": false
+      },
+      {
+        "text": "C#",
+        "correct": true
+      }
+    ]
+  },
+  {
+    "code": "MsgBox \"Привет\"",
+    "question": "Что произойдёт?",
+    "resultPhrase": "произойдёт так:",
+    "options": [
+      {
+        "text": "«Привет» напечатается в консоли",
+        "correct": false
+      },
+      {
+        "text": "Появится окно с надписью «Привет»",
+        "correct": true
+      },
+      {
+        "text": "Откроется письмо с текстом «Привет»",
+        "correct": false
+      }
+    ]
+  },
+  {
+    "code": "Сообщить(\"Привет, \" + \"мир\");",
+    "question": "Что выведется?",
+    "resultPhrase": "выведется",
+    "options": [
+      {
+        "text": "Привет, мир",
+        "correct": true
+      },
+      {
+        "text": "Привет, + мир",
+        "correct": false
+      },
+      {
+        "text": "Сообщить: Привет",
+        "correct": false
+      }
+    ]
+  },
+  {
+    "code": "let x: number = \"5\";",
+    "question": "Что произойдёт?",
+    "resultPhrase": "произойдёт так:",
+    "options": [
+      {
+        "text": "x станет равен 5",
+        "correct": false
+      },
+      {
+        "text": "x станет равен \"5\"",
+        "correct": false
+      },
+      {
+        "text": "Ошибка: строку нельзя положить в число",
+        "correct": true
+      }
+    ]
+  },
+  {
+    "code": "*/15 * * * *",
+    "question": "Что это значит?",
+    "resultPhrase": "это значит",
+    "options": [
+      {
+        "text": "Каждый день в 15:00",
+        "correct": false
+      },
+      {
+        "text": "Запуск каждые 15 минут",
+        "correct": true
+      },
+      {
+        "text": "15-го числа каждого месяца",
+        "correct": false
+      }
     ]
   }
 ]

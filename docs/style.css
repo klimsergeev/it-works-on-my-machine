@@ -13,6 +13,9 @@
     --closed: #1e1e28;
     --positive: #26cd58;
     --negative: #f95721;
+    --positive-subtle: #dcfae5;
+    --warning-subtle: #faf1dc;
+    --negative-subtle: #f9eae5;
     /* One Figma pixel: the 800×360 frame is the viewport, scaled to fit it */
     --u: min(100vw / 800, 100dvh / 360);
     /* Text scale: small (status), medium (answer screen header), base (body, options), large (code line, title) */
@@ -41,6 +44,7 @@ body {
 
 p,
 h1,
+h2,
 pre {
     margin: 0;
     font: inherit;
@@ -109,6 +113,61 @@ button {
 #intro nav {
     display: flex;
     justify-content: space-between;
+}
+
+/* Options screen: game modes */
+
+#modes-back {
+    position: absolute;
+    top: calc(32 * var(--u));
+    left: calc(47 * var(--u));
+    font-size: var(--fs-medium);
+    color: var(--accent);
+}
+
+#modes-portrait {
+    position: absolute;
+    top: calc(50% - 434 * var(--u));
+    right: calc(-112 * var(--u));
+    font-size: calc(7 * var(--u));
+    font-weight: 300;
+    white-space: pre;
+}
+
+#modes-title {
+    position: absolute;
+    top: calc(50% - 65 * var(--u));
+    left: calc(47 * var(--u));
+    line-height: var(--lh-large);
+    font-size: var(--fs-large);
+    color: var(--muted);
+}
+
+#modes-list {
+    position: absolute;
+    bottom: calc(32 * var(--u));
+    left: calc(47 * var(--u));
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: calc(16 * var(--u));
+    white-space: nowrap;
+}
+
+#modes-list button {
+    text-align: left;
+}
+
+#modes-list button:nth-child(1) {
+    color: var(--positive-subtle);
+}
+
+#modes-list button:nth-child(2) {
+    color: var(--warning-subtle);
+}
+
+#modes-list button:nth-child(3) {
+    color: var(--negative-subtle);
 }
 
 /* Question screen */
@@ -308,11 +367,11 @@ button {
         --u: min(100vw / 360, 100dvh / 800);
     }
 
-    .screen:not(#start) {
+    .screen:not(#start, #modes) {
         display: none;
     }
 
-    body:has(#start[hidden]) #rotate {
+    body:has(#start[hidden]):has(#modes[hidden]) #rotate {
         display: flex;
         height: 100%;
         align-items: center;
@@ -347,5 +406,27 @@ button {
         gap: calc(24 * var(--u));
         font-size: var(--fs-large);
         line-height: normal;
+    }
+
+    /* Options screen: the same vertical frame; the picture sits lower right, the text stays on the left */
+    #modes-back {
+        left: calc(24 * var(--u));
+    }
+
+    #modes-portrait {
+        top: calc(130 * var(--u));
+        right: calc(-130 * var(--u));
+    }
+
+    #modes-title {
+        top: calc(32 * var(--u) + 48 * var(--u));
+        left: calc(24 * var(--u));
+    }
+
+    #modes-list {
+        top: calc(32 * var(--u) + 120 * var(--u));
+        bottom: auto;
+        left: calc(24 * var(--u));
+        font-size: var(--fs-medium);
     }
 }

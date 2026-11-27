@@ -1,5 +1,7 @@
-const MAX_SCORE = QUESTIONS.length * (STEPS[0].points + ANSWER_POINTS); // 750
+const QUESTION_POINTS = STEPS[0].points + ANSWER_POINTS;
+const DEFAULT_ROUND_SIZE = 10;
 const startEl = document.getElementById('start');
+const modesEl = document.getElementById('modes');
 const gameEl = document.getElementById('game');
 const statusQuestionEl = document.getElementById('status-question');
 const statusScoreEl = document.getElementById('status-score');
@@ -13,7 +15,8 @@ const finalEl = document.getElementById('final');
 const finalScoreEl = document.getElementById('final-score');
 const finalPortraitEl = document.getElementById('final-portrait');
 const finalActionsEl = document.getElementById('final-actions');
-let order, index, score, step, cells, langPoints, answerPoints;
+let roundSize = DEFAULT_ROUND_SIZE;
+let order, maxScore, index, score, step, cells, langPoints, answerPoints;
 
 function shuffle(items) {
     const copy = [...items];
@@ -46,7 +49,9 @@ function showStatus(note, label = `Вопрос ${index + 1}`) {
 function newGame() {
     finalEl.hidden = true;
     gameEl.hidden = false;
-    order = shuffle(QUESTIONS);
+    // Random without repeats; a short question bank gives a shorter round
+    order = shuffle(QUESTIONS).slice(0, roundSize);
+    maxScore = order.length * QUESTION_POINTS;
     index = 0;
     score = 0;
     startQuestion();
@@ -169,15 +174,17 @@ function nextQuestion() {
 }
 
 function finish() {
-    const portrait = score >= 700 ? 'boss' : score >= 550 ? 'happy' : score >= 350 ? 'sad' : 'facepalm';
+    // Thresholds are shares of the round's max score: 700, 550 and 350 of 750
+    const reached = (of750) => score * 750 >= maxScore * of750;
+    const portrait = reached(700) ? 'boss' : reached(550) ? 'happy' : reached(350) ? 'sad' : 'facepalm';
     gameEl.hidden = true;
     finalEl.hidden = false;
-    finalScoreEl.textContent = `Счет ${score} из ${MAX_SCORE}`;
+    finalScoreEl.textContent = `Счет ${score} из ${maxScore}`;
     finalPortraitEl.textContent = PORTRAITS[portrait];
     setActions([['Сыграть ещё', newGame]], finalActionsEl);
 }
 
-document.getElementById('start-button').onclick = () => {
+function launch(size) {
     // Fullscreen needs a user gesture; the landscape lock works only in fullscreen.
     // If either is unavailable or rejected, the game goes on as is
     const root = document.documentElement;
@@ -187,5 +194,21 @@ document.getElementById('start-button').onclick = () => {
         .then(() => screen.orientation.lock('landscape'))
         .catch(() => {});
     startEl.hidden = true;
+    modesEl.hidden = true;
+    roundSize = size;
     newGame();
+}
+
+document.getElementById('start-button').onclick = () => launch(DEFAULT_ROUND_SIZE);
+document.getElementById('options-button').onclick = () => {
+    startEl.hidden = true;
+    modesEl.hidden = false;
 };
+document.getElementById('modes-back').onclick = () => {
+    modesEl.hidden = true;
+    startEl.hidden = false;
+};
+for (const button of document.querySelectorAll('#modes-list button')) {
+    const size = button.dataset.size;
+    button.onclick = () => launch(size === 'all' ? QUESTIONS.length : Number(size));
+}

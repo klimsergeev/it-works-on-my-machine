@@ -59,10 +59,94 @@
         <div id="intro">
             <h1>it-works-on-my-machine█</h1>
             <nav>
-                <button type="button">[ OPTIONS ]</button>
+                <button type="button" id="options-button">[ OPTIONS ]</button>
                 <button type="button" id="start-button" class="accent">[ START ]</button>
             </nav>
         </div>
+    </section>
+    <section id="modes" class="screen" hidden>
+        <button type="button" id="modes-back">← Назад</button>
+        <pre id="modes-portrait" aria-hidden="true">                                                                                                              
+                                                                                                              
+                                                                                                              
+                                                                                  .k0x                        
+                                                                                  'k0k     .'c:               
+                                                                                   .c. .d0ONNNWO.             
+                                                                                      .OXXXX0XXW;             
+                                                                                     .0XNK0OKNXO              
+                                                                              kX;..,lKNX0OOOXXk               
+                                                                              'kNNX0KK0OkOOKXN.               
+                                                                                'x0kkkkkOO0NX0                
+                                                                                 :0kkkOOOO0NXd                
+                                                                          .:c:;co0OOOOOOOOKNNl                
+                                                                          :KK0XXXXXN0OOOOKNXN'                
+                                                                           'lx0doddkdk0XXNNXk                 
+                                                                                       ;0NXNc                 
+                                       .         ..                                      .'.                  
+                                     'lolc.    .okdc:.                                                        
+                            ...      d0kxld;   l00kll,    .,;,.                                               
+                           ccllo:.  .xOkkxll. 'xOOkl::  .:dkx:o,                                              
+                           :kkxood..'xOO00OxlddkOOOdlc''lxxkxll,                                              
+                   ..      'kOO0OkxxkOKKKKOOO0000KK0OOkkO00Odcc.  .'cl;'                                      
+                  ;clodo;  .dO00000O0KKXXKKKKKKKKXKKKKKKKK0Oxoc.'loxko:o.                                     
+                  .ckOkxxxokkOOxddxdkkxdl::;,,,,;:cldk0KK000OkxxkkO0Olc.                                      
+                   .d00kkOOOxxocc;,'...'',,;;;,'........:oo000OO00O0kc.                                       
+                    .okO00Okd:;'',:ldkOOOOOOO000Okxoc;.....,oOKK000Oko. .''                                   
+           .:ccc::;,ckxOOOxd:';lxk00000OkkkkkkOkkxxxkOOxl,....:kKXKK0OkkkkO.                                  
+           .::dxxkxkkkOOOkc;cdO00K00OkkO000OxxdOKK0OkxxdxOxc'...:O0kK0OOOOO'                                  
+             .oxkOOOO00Od:cxO0KKKOkk0OxxxxxkOOkxddclcdO0kxdOkc'...lkO0K0OOk.                                  
+               .okO00K0dcdO000K0kO0xdx0KKK000O000000xd:'cOKxxOk:...'o0KK0Oo                                   
+               .dOO0K0xlx0K00K0xO0d0KX0Okxlol:cldk000O0xl:xXKoO0o'..;KXXKOOx.                                 
+        ,:lddxkxk00K0kok0K0000xOOK0KOdollocllcl::;;ccdO000odKXdO0x'..lXXXK00x                                 
+        :ldxxkkOO0KKkdkKK0O0OokkO00l,:lc::,;;;:;:'';.'ox000xlOXoO0d...kXKKK0O;                                
+         ..:cdxkO0K0kx0K0K00xk0kk0c;:::coololollc:cl,.',x00KllXKd0O:..c0K00Ox:                                
+             .lkkO0OkOXX0O00o0Kdd';cl:;:clc:',;:dl:;;,,.:kOO0,ONdKOx..'dO0Okx:                                
+           ..,dxOO0kOKXX00Oklxxc..cllcoc;:llxdxdxd;,:;,'.OOOXcONdO00'..lk00Okxl:                              
+        .;:cdxxOkkOk0KNX00Oklxo...cccd;..oxOO0KXKx:;:cc;cOO0KcKXdO0K;..ckO0OOkxk:                             
+       ':lxxxxxkkxkx0KNN0OkOod:...;ccd:. ,ok0KOxoooc,;;,:d00OoXXdK0K;.'dO0OOkxdo;,                            
+        ..',::okkxxdOKXWKOkkxck;...:ldd;..   .;coddoc;,:lO00xkKxkK00,.:dokOkl..                               
+               oxxxddKKNN0Okkooo....,codoc:ccoooclool;,cx0O;oKxkKKKx.'cddkkkx,.                               
+             .cxxxxdddKXWN0kkkxld,....':lllolccc::l:,:x0OklxOxkKKKk;.;lkxkkOxxdc.                             
+          .'cdkkxxxxxdkXXWW0OkOOdxc.......',,',,..:oOOkoloOkx0XKK0c.cxkOOxkkkdlcc;                            
+          ccldkxdodxkOkkKXNWXOkO0kdooc;........,cxOko;cokOO0XKXKkc:dkOOkdlclc:';,.                            
+          ....,,..;dxkkkxKXNWNK0OO0OxxxddkkxkO0kxO0doxOkO0KKXK0dco0000Oxl.                                    
+                  ,odxkxdodOKXWNX0OOO00OkkkxxkkkkkkkOKKK0KKK0xllk0K0Okkxdc;. .';'        .                    
+                 ,lllodddooodk0KXNXK00OOkOO00000000000KKKK0xddkK00Okkxdxol:o,oxOkc     .:dx:                  
+               .;;clcldcloolllldk0KXXNXXK0000000000KKK0kkkxkO000Okx:',:lc:,;cdOkod;   .okkoo.                 
+               .;;;,'.. .;ccldollodxkO0KKKXXXXXXXXXX0OOkkkkOOOOOOd;.cl:cc:.',xOkxOx:.'dOOkoc     .,'          
+                 .       ;ccclllddxxdoddxxxxkkkkOkkkkkkkkkkxxxxxxxc,xdddxd..,dxxkOK000000kl:...':looo.        
+                        ';cccc:,:oxkkkkkkxxxxxkkkkkkkOkkkxdl,,:coxd;;dxkO0kdxkxkOOOOO000000kdocloxoc;         
+                        :,;:;'   'oxxxxddddxxkkkkxdddxkkkd:.   .;cc;':d0KKKOxdlc::;;,,,;cdO00O0OOo;'          
+                        ',,.     .:odol:...oxxxxl;. .ldxxxc, ;c;:lcc::x0K0xlldkOKKKXK0Od:'';dOK0x:,    .      
+                                 .:odlc.   'oddol,   .;clc:..kxdddxkxOOOxox0K0Okkk0KKXNWWKd,.,d00Okoccodol.   
+                                  ;::,      :cllc.     .;,'  .:xxOOOOkxxx0Kkl:lxO000KKXXXNWNd..c00Okkkxkdl:   
+                                             ,,,.              ..,dkkOOOK0l,cO00OxkOOOOkl;0NNx'.l0Okxxoo:'    
+                                                               ..'xO0KKXk,.:K0doxxkO0K0o.'xKNXo.,kOOd:.       
+                                                           ':cloloxOKXKl..'cd;ckkkkkOk00'.;dKNk'.x0Okxll;.    
+                                                           dxxxxxkkOKNx...c' .OOkkOkOkkx,';;d0x,'dOOO0kkxkxc  
+                                                           .coddoxkOkc......  ckOOkkkxkxolll00d':kkkkOOkxod:  
+                                                                  ;kl...........;codlcdkOxdOKk:;xkxdl:cc:cdx. 
+                                                                 ,oO0kl............:xxxoldO0kcck0kkl,.;lcoxkc 
+                                                               ;oxO000k;'..........,,cok0KOdox0OOOkddl..:dx0c 
+                                                              cxkOOkxldOd::::c:;;:lxKXXK0OkOOOOxxkkkxdx. ...  
+                                                              .';;'.   ckO0OO0KXXXXXXKK00000koc,;dxkkdo.      
+                                                                      .xkOOkdddxkOOOOkxxkkOOxl'    .'.        
+                                                                      lxkkko...;xOOkdc..;xkkklc               
+                                                                     .dkkx:.   .oxxxo.   'oddcc               
+                                                                       ...      cxdo:      .''.               
+                                                                                .;:,                          
+                                                                                                              
+                                                                                                              
+                                                                                                              
+                                                                                                              
+                                                                                                              
+                                                                                                              </pre>
+        <h2 id="modes-title">Options</h2>
+        <nav id="modes-list">
+            <button type="button" data-size="10">• [ $q | Get-Random -Count 10 ]</button>
+            <button type="button" data-size="20">• [ sample(q, 20) ]</button>
+            <button type="button" data-size="all">• [ shuffle($q) ]</button>
+        </nav>
     </section>
     <main id="game" class="screen" hidden>
         <header id="status">
