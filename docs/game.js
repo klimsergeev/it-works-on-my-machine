@@ -1,3 +1,4 @@
+const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const QUESTION_POINTS = STEPS[0].points + ANSWER_POINTS;
 const DEFAULT_ROUND_SIZE = 10;
 const startEl = document.getElementById('start');
@@ -37,6 +38,36 @@ function setActions(buttons, target = actionsEl) {
         button.onclick = handler;
         return button;
     }));
+}
+
+// Prints a portrait line by line; the interval shrinks from 80 to 30 ms
+function typePortrait(el, text) {
+    clearTimeout(el.typing);
+    if (reduceMotion.matches) {
+        el.textContent = text;
+        return;
+    }
+    const lines = text.split('\n');
+    let shown = 0;
+    const next = () => {
+        shown++;
+        el.textContent = lines.slice(0, shown).join('\n');
+        if (shown < lines.length) {
+            el.typing = setTimeout(next, 80 - 50 * (shown - 1) / (lines.length - 2));
+        }
+    };
+    next();
+}
+
+// Floating score change: the label shakes and takes the loss or gain color for a moment
+function showDelta(el, text, kind) {
+    const delta = document.createElement('span');
+    delta.className = `delta ${kind}`;
+    delta.textContent = text;
+    el.append(delta);
+    el.classList.remove('shake', 'loss', 'gain');
+    void el.offsetWidth; // restarts the animation on a repeated tap
+    el.classList.add('shake', kind);
 }
 
 function showStatus(note, label = `Вопрос ${index + 1}`) {
@@ -99,7 +130,7 @@ function openStep() {
 }
 
 function openCell(cell) {
-    cell.classList.remove('closed');
+    cell.className = 'opening';
     cell.textContent = cell.dataset.ch;
 }
 
@@ -115,6 +146,7 @@ function more() {
     step++;
     openStep();
     showStatus(`${STEPS[step].points} очков за ответ`);
+    showDelta(statusNoteEl, `−${STEPS[step - 1].points - STEPS[step].points}`, 'loss');
     showGuessActions();
 }
 
@@ -138,6 +170,7 @@ function judgeLang(isRight) {
     score += langPoints;
     gameEl.classList.add('answering');
     showStatus(`Ещё +${ANSWER_POINTS} за ответ`, order[index].lang);
+    if (langPoints) showDelta(statusScoreEl, `+${langPoints}`, 'gain');
     questionEl.textContent = question;
     questionEl.classList.remove('lang');
     optionsEl.replaceChildren(...shuffle(options).map((option) => {
@@ -156,6 +189,7 @@ function answer(choice) {
     answerPoints = choice === correct ? ANSWER_POINTS : 0;
     score += answerPoints;
     showStatus(answerPoints ? `+${answerPoints}` : `Ещё +${ANSWER_POINTS} за ответ`, lang);
+    if (answerPoints) showDelta(statusScoreEl, `+${answerPoints}`, 'gain');
     for (const button of optionsEl.children) {
         button.disabled = true;
         button.classList.toggle('correct', !answerPoints && button.dataset.option === correct);
@@ -186,7 +220,7 @@ function finish() {
     gameEl.hidden = true;
     finalEl.hidden = false;
     finalScoreEl.textContent = `Счет ${score} из ${maxScore}`;
-    finalPortraitEl.textContent = PORTRAITS[portrait];
+    typePortrait(finalPortraitEl, PORTRAITS[portrait]);
     setActions([['Сыграть ещё', newGame]], finalActionsEl);
 }
 
@@ -224,3 +258,5 @@ for (const button of document.querySelectorAll('#modes-list button')) {
     const size = button.dataset.size;
     button.onclick = () => launch(size === 'all' ? QUESTIONS.length : Number(size));
 }
+
+typePortrait(document.getElementById('portrait'), PORTRAITS.start);

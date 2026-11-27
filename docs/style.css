@@ -16,6 +16,8 @@
     --positive-subtle: #dcfae5;
     --warning-subtle: #faf1dc;
     --negative-subtle: #f9eae5;
+    --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+    --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
     /* One Figma pixel: the 800×360 frame is the viewport, scaled to fit it */
     --u: min(100vw / 800, 100dvh / 360);
     /* Text scale: small (status), medium (answer screen header), base (body, options), large (code line, title) */
@@ -191,6 +193,11 @@ button {
     gap: calc(8 * var(--u));
 }
 
+#status-note,
+#status-score {
+    position: relative;
+}
+
 #status-note {
     color: var(--positive);
     text-align: right;
@@ -215,20 +222,20 @@ button {
 
 #line {
     white-space: pre;
+    font-size: calc(22 * var(--u));
+    letter-spacing: calc(1 * var(--u));
 }
 
 #line:empty {
     display: none;
 }
 
+/* The fill covers only the glyph: the letter-spacing moves out of the cell into a margin, so every closed cell has the same width and a gap */
 .closed {
     color: transparent;
     background: var(--closed);
-}
-
-/* Adjacent closed cells: a dark line between them shows how many are hidden */
-.closed + .closed {
-    box-shadow: inset calc(2 * var(--u)) 0 #111111;
+    letter-spacing: 0;
+    margin-right: calc(1 * var(--u));
 }
 
 #question.lang {
@@ -412,5 +419,104 @@ button {
         gap: calc(24 * var(--u));
         font-size: var(--fs-large);
         line-height: normal;
+    }
+}
+
+/* Animations */
+
+.cursor {
+    animation: blink 1000ms steps(1) infinite;
+}
+
+@keyframes blink {
+    50% {
+        opacity: 0;
+    }
+}
+
+.loss {
+    --tint: var(--negative);
+}
+
+.gain {
+    --tint: var(--positive);
+}
+
+.delta {
+    position: absolute;
+    right: 0;
+    bottom: 100%;
+    color: var(--tint);
+    pointer-events: none;
+    animation: delta-rise 400ms ease forwards;
+}
+
+.shake {
+    animation: shake 200ms var(--ease-in-out), tint 400ms;
+}
+
+/* The label keeps the tint only while the animation runs, then returns to its own color */
+@keyframes tint {
+    from,
+    to {
+        color: var(--tint);
+    }
+}
+
+@keyframes delta-rise {
+    to {
+        opacity: 0;
+        transform: translateY(-100%);
+    }
+}
+
+@keyframes delta-fade {
+    to {
+        opacity: 0;
+    }
+}
+
+@keyframes shake {
+    25% {
+        transform: translateX(-2%);
+    }
+    75% {
+        transform: translateX(2%);
+    }
+}
+
+.opening {
+    display: inline-block;
+    animation: cell-open 160ms var(--ease-out) both;
+}
+
+@keyframes cell-open {
+    from {
+        opacity: 0;
+        transform: scale(0.97);
+    }
+}
+
+#intro button,
+#modes-list button,
+#actions button,
+#final-actions button {
+    transition: transform 160ms var(--ease-out);
+}
+
+#intro button:active,
+#modes-list button:active,
+#actions button:active,
+#final-actions button:active {
+    transform: scale(0.97);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .shake {
+        animation: tint 400ms;
+    }
+
+    .delta {
+        animation-name: delta-fade;
     }
 }
