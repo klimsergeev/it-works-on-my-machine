@@ -40,7 +40,7 @@ function setActions(buttons, target = actionsEl) {
     }));
 }
 
-const PORTRAIT_MS = 3000;
+const PORTRAIT_MS = 1500;
 const FLASH_MS = 150;
 const BATCH_MS = 75;
 
@@ -265,7 +265,12 @@ document.getElementById('options-button').onclick = () => {
     enterFullscreen();
     startEl.hidden = true;
     modesEl.hidden = false;
+    typePortrait(modesPortraitEl, modesPortraitText);
+    modesListEl.replaceChildren(...shuffle([...modesListEl.children]));
 };
+const modesPortraitEl = document.getElementById('modes-portrait');
+const modesPortraitText = modesPortraitEl.textContent;
+const modesListEl = document.getElementById('modes-list');
 document.getElementById('modes-back').onclick = () => {
     modesEl.hidden = true;
     startEl.hidden = false;
