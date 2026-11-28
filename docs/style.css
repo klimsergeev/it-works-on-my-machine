@@ -267,7 +267,7 @@ button {
 #game.answering #status-score {
     grid-column: 3;
     grid-row: 1;
-    text-align: right;
+    justify-self: end;
 }
 
 #game.answering #center {
@@ -442,27 +442,20 @@ button {
 
 .delta {
     position: absolute;
-    right: 0;
-    bottom: 100%;
+    right: 100%;
+    margin-right: calc(8 * var(--u));
     color: var(--tint);
     pointer-events: none;
-    animation: delta-rise 400ms ease forwards;
+    animation: delta-loss 1600ms var(--ease-out) forwards;
 }
 
+/* The label takes the tint for the whole animation; only a loss shakes */
 .shake {
-    animation: shake 200ms var(--ease-in-out), tint 400ms;
+    animation: tint 1200ms;
 }
 
-/* A loss stays for a second: the label is red while the "−N" is out on its left */
 .shake.loss {
     animation: shake 200ms var(--ease-in-out), tint 1200ms;
-}
-
-.delta.loss {
-    right: 100%;
-    bottom: auto;
-    margin-right: calc(8 * var(--u));
-    animation: delta-loss 1600ms var(--ease-out) forwards;
 }
 
 /* Slides out of the label in 200 ms, stays 1000 ms, then rises and fades in 400 ms */
@@ -482,7 +475,7 @@ button {
     }
 }
 
-@keyframes delta-loss-fade {
+@keyframes delta-fade {
     0% {
         opacity: 0;
     }
@@ -500,19 +493,6 @@ button {
     from,
     to {
         color: var(--tint);
-    }
-}
-
-@keyframes delta-rise {
-    to {
-        opacity: 0;
-        transform: translateY(-100%);
-    }
-}
-
-@keyframes delta-fade {
-    to {
-        opacity: 0;
     }
 }
 
@@ -552,19 +532,12 @@ button {
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .shake {
-        animation: tint 400ms;
-    }
-
+    .shake,
     .shake.loss {
         animation: tint 1200ms;
     }
 
     .delta {
         animation-name: delta-fade;
-    }
-
-    .delta.loss {
-        animation-name: delta-loss-fade;
     }
 }

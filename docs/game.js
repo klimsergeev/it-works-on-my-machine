@@ -73,7 +73,7 @@ function typePortrait(el, text) {
     frame();
 }
 
-// Floating score change: the label shakes and takes the loss or gain color for a moment
+// Floating score change: the label takes the loss or gain color for a moment; only a loss shakes
 function showDelta(el, text, kind) {
     const delta = document.createElement('span');
     delta.className = `delta ${kind}`;
